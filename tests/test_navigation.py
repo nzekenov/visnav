@@ -3,8 +3,10 @@ import numpy as np
 import pytest
 
 from visnav import camera, scenario
+from visnav.area import ASTANA
 from visnav.navigator import Job, Navigator
 
+needs_data = pytest.mark.skipif(not (ASTANA.dir / "fmow").exists(), reason="photos not downloaded")
 PATCHES = np.array([[-150.0, -150, 150, 150], [1000, 0, 1300, 300]])
 
 
@@ -89,6 +91,7 @@ def test_no_match_requested_far_from_patches():
     assert Navigator(PATCHES, (1150, 150), 5.0).next_job(100, 120, 200).patch == 1
 
 
+@needs_data
 def test_scenarios_repeat_and_sets_do_not_overlap():
     assert scenario.make(101) == scenario.make(101)
     assert not set(scenario.DEV_SEEDS) & set(scenario.HELD_OUT_SEEDS)

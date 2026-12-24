@@ -1,11 +1,15 @@
 import numpy as np
+import pytest
 from pymavlink import mavutil
 
 from visnav import fly
 from visnav.area import ASTANA
 from visnav.navigator import Navigator
 
+needs_data = pytest.mark.skipif(not (ASTANA.dir / "fmow").exists(), reason="photos not downloaded")
 
+
+@needs_data
 def test_mission_takes_patch_names_or_points():
     mav = mavutil.mavlink
     items = fly.mission(ASTANA, 120.0, [(1000.0, -500.0), "fountain_106"])
