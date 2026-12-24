@@ -1,20 +1,20 @@
 commit	score	worst	status	description
-e2a682c	51.661	245.454	keep	baseline
-ac2ea6f	23.290	47.817	keep	reject matches bunched in a small area (narrow-side spread under 10 m)
-ce1239d	26.010	47.999	discard	restarted particles start with tiny weight, so recovery needs two agreeing fixes
-40b64cc	54.592	198.565	discard	wider prior on step scale, 2% to 4%
-e0f0f9b	28.263	44.480	discard	heading error may wander faster, 0.05 to 0.2 deg per root second
-0ecd055	21.233	41.883	keep	more step noise, 0.04 to 0.15
-ce2b63d	23.596	38.941	discard	trust fixes more, 4 to 3 m
-47e61b2	20.158	40.639	keep	trust the heading of a fix less, 1 to 2 deg
-fbf166d	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
-8778c31	20.911	37.095	discard	wider prior on step scale again, 2% to 4%
-8a8abdf	18.870	40.965	discard	no coasting when blind below 3 m
-46155b1	19.013	40.870	discard	try matching with less expected overlap, 15% to 8%
-5f2faad	21.380	41.008	discard	heading error may wander a little faster, 0.05 to 0.1
-473c1e9	21.304	46.632	discard	still more step noise, 0.15 to 0.3
-8905dc4	23.295	41.981	discard	looser agreement between tracked points, 0.5 to 1 m
-b194a61	38.521	93.110	discard	two changes by mistake: cancel PX4's heading wander with the turn seen by the camera, and slower heading wander, 0.05 to 0.02
-8bcf296	22.367	48.206	discard	trust the heading of a fix more, 2 to 1.5 deg
-b9d6c10	23.296	44.657	discard	trust fixes less, 4 to 5 m
-1153bd7+	22.226	41.098	discard	heading error wanders slower, 0.05 to 0.02, on its own (run in a separate copy, YAW_WALK_DEG = 0.02)
+f402473	51.661	245.454	keep	baseline
+29f720f	23.290	47.817	keep	reject matches bunched in a small area (narrow-side spread under 10 m)
+c88ab1d	26.010	47.999	discard	restarted particles start with tiny weight, so recovery needs two agreeing fixes
+09315f3	54.592	198.565	discard	wider prior on step scale, 2% to 4%
+780e88f	28.263	44.480	discard	heading error may wander faster, 0.05 to 0.2 deg per root second
+be2abd7	21.233	41.883	keep	more step noise, 0.04 to 0.15
+f71d144	23.596	38.941	discard	trust fixes more, 4 to 3 m
+e8f8b97	20.158	40.639	keep	trust the heading of a fix less, 1 to 2 deg
+272e902	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
+cacc9ac	20.911	37.095	discard	wider prior on step scale again, 2% to 4%
+41babc6	18.870	40.965	discard	no coasting when blind below 3 m
+bc1e0f7	19.013	40.870	discard	try matching with less expected overlap, 15% to 8%
+2ee2be1	21.380	41.008	discard	heading error may wander a little faster, 0.05 to 0.1
+6d180f8	21.304	46.632	discard	still more step noise, 0.15 to 0.3
+72baa25	23.295	41.981	discard	looser agreement between tracked points, 0.5 to 1 m
+1e697dc	38.521	93.110	discard	two changes by mistake: cancel PX4's heading wander with the turn seen by the camera, and slower heading wander, 0.05 to 0.02
+0a25d40	22.367	48.206	discard	trust the heading of a fix more, 2 to 1.5 deg
+4956679	23.296	44.657	discard	trust fixes less, 4 to 5 m
+ec69a7b+	22.226	41.098	discard	heading error wanders slower, 0.05 to 0.02, on its own (run in a separate copy, YAW_WALK_DEG = 0.02)

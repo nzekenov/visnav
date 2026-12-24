@@ -4,7 +4,7 @@ Updated: 2026-12-25
 
 | Step | State |
 |---|---|
-| 1. World, baseline flights, offline matching | done (d0c9265) |
+| 1. World, baseline flights, offline matching | done (308c13b) |
 | 2. Flight recordings with camera, attitude, barometer; replay evaluator | done: six development flights |
 | 3. Navigator: odometry, map fixes, particle filter | done |
 | 4. Autoresearch tuning on development flights | done: 19 experiments, stopped after 10 in a row without gain; score 51.7 to 18.9 m |
