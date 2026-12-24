@@ -28,11 +28,12 @@ DATA = ROOT / "data/real/aukerman"
 SENSOR_W_MM, FOCAL_MM = 6.17, 4.45  # Sony WX220
 SITE = (41.3040, -81.7520)
 SERVER = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?"
-GROUND_M = 276.0  # USGS elevation of the site; the photos carry height above sea level
+GROUND_M = 276.0  # USGS elevation of the site above sea level
+GEOID_M = -33.7  # the photos store height above the GPS ellipsoid, which here is 34 m below sea level
 MAP_HALF_M = 500
 GSD = matcher.GSD
-VIEW_M = 110.0  # the drone flew at about 70 m, so its photos cover less ground than in Astana
-CROP_M = 250.0  # part of the map searched
+VIEW_M = 150.0  # the drone flew at about 100 m, so its photos cover less ground than in Astana
+CROP_M = 300.0  # part of the map searched
 SEARCH_M = 60.0  # the position guess is off by up to this much east and north
 
 
@@ -93,7 +94,7 @@ def photos() -> list[dict]:
         deg = lambda v, r: float(v[0] + v[1] / 60 + v[2] / 3600) * (-1 if r in "SW" else 1)
         x, y = t.transform(deg(gps[4], gps[3]), deg(gps[2], gps[1]))
         a = {k.decode(): float(v) for k, v in re.findall(rb'(Yaw|Pitch|Roll)="?>?([-\d.]+)', raw)}
-        out.append({"file": f, "xy": np.array([x, y]), "h": float(gps[6]) - GROUND_M, **a})
+        out.append({"file": f, "xy": np.array([x, y]), "h": float(gps[6]) - GEOID_M - GROUND_M, **a})
     return out
 
 
@@ -148,7 +149,11 @@ def main() -> None:
 
     # How the camera sits in the airframe is not documented: pick the quarter turn from 6 photos.
     probe = shots[:: len(shots) // 6][:6]
-    votes = {t: sum(locate(p, t, p["xy"])[1]["inliers"] for p in probe) for t in (0, 90, 180, 270)}
+    # Only matches that come out upright count: the network also matches some upside-down photos.
+    votes = {}
+    for t in (0, 90, 180, 270):
+        found = [locate(p, t, p["xy"])[1] for p in probe]
+        votes[t] = sum(i["inliers"] for i in found if abs(i.get("turn_deg", 180)) < 45)
     turn = max(votes, key=votes.get)
     print("camera mounting, matches per quarter turn:", votes)
 
