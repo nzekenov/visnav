@@ -20,7 +20,6 @@ from visnav.simulator import Simulator
 
 mav = mavutil.mavlink
 MIN_IMU_COVERAGE = 0.995  # flights below this say nothing about the navigator
-VEL_STD = 0.6  # m/s, how well camera odometry measures speed
 ROUTE = (
     "hospital_276", "fountain_106", "fountain_115", "shopping_mall_863",
     "fountain_900", "police_station_878", "construction_site_270",
@@ -95,13 +94,13 @@ class Drone:
         h = np.array(self.height[-60:])
         return att, float(np.interp(t, h[:, 0], h[:, 1]))
 
-    def send_position(self, xy, v, std: float, resets: int) -> None:
+    def send_position(self, xy, v, std: float, vel_std: float, resets: int) -> None:
         """Queue an ODOMETRY message; xy and v are east/north."""
         nan = math.nan
         pose, twist = [0.0] * 21, [0.0] * 21
         pose[0] = pose[6] = std**2
         pose[11] = pose[15] = pose[18] = pose[20] = 1e4
-        twist[0] = twist[6] = VEL_STD**2
+        twist[0] = twist[6] = vel_std**2
         twist[11] = 100.0  # vertical speed is PX4's own, so give it no weight
         e, n = np.asarray(xy, float) - self.origin
         self.out.put((

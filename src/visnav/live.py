@@ -17,7 +17,10 @@ from visnav import camera, matcher, navigator
 from visnav.scenario import Scenario
 
 mav = mavutil.mavlink
-MIN_STD_M = 0.5  # never claim better than this to PX4
+# What PX4 is told about accuracy. Claiming more makes it bend its attitude to follow camera noise,
+# and the camera navigation needs that attitude.
+MIN_STD_M = float(os.environ.get("VISNAV_POS_STD", "3.0"))
+VEL_STD = float(os.environ.get("VISNAV_VEL_STD", "3.0"))
 JUMP_M = 8.0  # a larger correction is announced to PX4 as a reset
 
 
@@ -113,7 +116,7 @@ class LiveNavigator:
             if shown is not None and np.hypot(*(xy - shown[1] - v * (t - shown[0]))) > JUMP_M:
                 resets += 1
             shown = (t, xy)
-            self.drone.send_position(xy, v, max(self.nav.std, MIN_STD_M), resets)
+            self.drone.send_position(xy, v, max(self.nav.std, MIN_STD_M), VEL_STD, resets)
             self.log.append((t, *self.nav.position, self.nav.std, delay))
 
     def _match(self) -> None:
