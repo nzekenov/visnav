@@ -20,7 +20,7 @@ PARTICLES = 2000
 STEP_NOISE = 0.04  # metres per square root of metre travelled
 SCALE_STD = 0.02  # height error makes every step too long or short by this fraction
 YAW_STD_DEG = 2.0  # compass and camera mounting error
-YAW_WALK_DEG = 0.2  # how fast that error may change, per square root of second
+YAW_WALK_DEG = 0.05  # how fast that error may change, per square root of second
 COAST_ACCEL = 1.5  # m/s^2 of unknown motion while the camera is blind
 # Map fixes
 MATCH_EVERY_S = 1.0
