@@ -5,13 +5,13 @@ Updated: 2026-12-25
 | Step | State |
 |---|---|
 | 1. World, baseline flights, offline matching | done (d0c9265) |
-| 2. Flight recordings with camera, attitude, barometer; replay evaluator | in progress: seeds 1-5 flying, seed 6 and both baselines still to fly |
-| 3. Navigator: odometry, map fixes, particle filter | written, needs scoring on the new recordings |
-| 4. Autoresearch tuning on development flights | to do |
-| 5. Closed loop into PX4 | written (`live.py`, `fly.py --seed N --navigator map`), not flown yet |
-| 6. Held-out flights and baselines | to do |
-| 7. Planner experiment | planner written (`planner.py`), experiment to do |
-| 8. Real drone images | CC0 flights downloading to `data/real/`; map from USGS NAIP |
+| 2. Flight recordings with camera, attitude, barometer; replay evaluator | done: six development flights |
+| 3. Navigator: odometry, map fixes, particle filter | done |
+| 4. Autoresearch tuning on development flights | done: 19 experiments, stopped after 10 without gain; score 51.7 to 18.9 m |
+| 5. Closed loop into PX4 | works on development flight 5 (GPS cut at stop 3); final rehearsal flying |
+| 6. Held-out flights and baselines | `experiments/04_held_out/run.sh`, not started |
+| 7. Planner experiment | `experiments/05_planner/run.py`, not started |
+| 8. Real drone images | done: `experiments/03_real_footage/` |
 | 9. Report, video, fresh-clone check | to do |
 
 ## Decisions
@@ -28,3 +28,10 @@ Updated: 2026-12-25
   Results from before 2026-12-25 used the faulty compass and must not be reported.
 - Real footage: UAV-VisLoc is not used (academic research only, Google Earth maps). OpenDroneMap
   flights released as CC0 and public-domain USGS photos are.
+- Navigator frozen after tuning. One later change, not a tuning step: blind below 3 m it assumes no sideways
+  motion, because the first live flight tipped over at touchdown. The replay score is the same with it.
+- Rejected after an offline check: cancelling PX4's heading wander with the turn seen by the camera
+  (120 s wander 0.88 to 0.81 deg at best, worse on some flights).
+- Google Earth imagery is not used: its terms do not allow storing it or analysing it automatically.
+- Planner experiment uses random start and goal points (rule in `cases.py`, fixed before flying). Between
+  photo patches there is one large gap, so routes from patch to patch would all test the same detour.

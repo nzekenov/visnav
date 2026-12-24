@@ -9,7 +9,7 @@ from itertools import pairwise
 
 import numpy as np
 
-DRIFT = 0.03  # error growth per metre flown without a fix; measured by replay --no-map
+DRIFT = 0.035  # error growth per metre without a fix: 95th percentile over 1 km, replay --no-map
 FIX_STD_M = 3.0  # error right after a fix
 STEP_M = 10.0
 REACH_M = 40.0  # a patch this far from the track still fills enough of the 200 m view

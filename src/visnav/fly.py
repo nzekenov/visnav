@@ -5,6 +5,7 @@ python -m visnav.fly --name gps_cut --cut-after 3     # lose GPS on reaching way
 """
 
 import argparse
+import dataclasses
 import json
 import math
 import queue
@@ -200,11 +201,12 @@ def imu_coverage(ulog) -> float:
 
 
 def mission(area: Area, height: float, route=ROUTE) -> list[tuple]:
+    """route: names of photo patches, or points in east/north metres."""
     centers = {p.site: p.center for p in area.patches(area.map_date)}
     home = (area.home_lat, area.home_lon)
     items = [(mav.MAV_CMD_NAV_TAKEOFF, 0, 0, *home, height)]
-    for site in route:
-        lat, lon = area.to_latlon(*centers[site])
+    for stop in route:
+        lat, lon = area.to_latlon(*(centers[stop] if isinstance(stop, str) else stop))
         items.append((mav.MAV_CMD_NAV_WAYPOINT, 0, 15, float(lat), float(lon), height))
     items.append((mav.MAV_CMD_NAV_RETURN_TO_LAUNCH, 0, 0, 0, 0, 0))
     return items
@@ -212,7 +214,7 @@ def mission(area: Area, height: float, route=ROUTE) -> list[tuple]:
 
 def fly(area: Area, name: str, height: float, cut_after: int | None, speed: float, limit: float,
         route=ROUTE, wind=(0.0, 0.0), extra: dict | None = None,
-        instance: int = 0, make_pilot=None):  # fmt: skip
+        instance: int = 0, make_pilot=None, end_at: int | None = None):  # fmt: skip
     run = ROOT / "runs" / name
     if run.exists():
         shutil.rmtree(run)
@@ -250,6 +252,9 @@ def fly(area: Area, name: str, height: float, cut_after: int | None, speed: floa
                         pilot.start(d.pos[3], xy)
                 if pilot and pilot.error:
                     raise RuntimeError("navigator stopped") from pilot.error
+                if end_at is not None and d.reached >= end_at:
+                    meta["outcome"] = "reached goal"
+                    break
                 if d.landed and d.pos[2] < 5 or not d.armed:
                     meta["outcome"] = "landed"
                     break
@@ -280,6 +285,8 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, help="fly a random scenario with GPS, to record it")
     p.add_argument("--navigator", choices=("map", "odometry", "none"),
                    help="with --seed: cut GPS as the scenario says and fly on with this")  # fmt: skip
+    p.add_argument("--points", help="with --seed: replace the route by 'x,y;x,y;...' in metres, cut GPS "
+                   "at the first point and stop at the last")  # fmt: skip
     p.add_argument("--instance", type=int, default=0, help="for parallel simulators")
     p.add_argument("--height", type=float, default=120.0)
     p.add_argument("--cut-after", type=int)
@@ -287,7 +294,10 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=float, default=900.0, help="wall-clock seconds in the air")
     a = p.parse_args()
     if a.seed is not None:
-        sc = scenario.make(a.seed)
+        sc, end_at = scenario.make(a.seed), None
+        if a.points:
+            points = tuple(tuple(float(v) for v in s.split(",")) for s in a.points.split(";"))
+            sc, end_at = dataclasses.replace(sc, route=points, cut_after=1), len(points)
         name, cut, make_pilot = a.name or f"rec_{a.seed:03d}", None, None
         if a.navigator:
             name, cut = a.name or f"live_{a.navigator}_{a.seed:03d}", sc.cut_after
@@ -298,6 +308,6 @@ if __name__ == "__main__":
                 return LiveNavigator(drone, run, sc, a.navigator == "map")
 
         fly(ASTANA, name, a.height, cut, a.speed, a.limit, sc.route, sc.wind,
-            {"scenario": sc.to_dict(), "navigator": a.navigator, "speed": a.speed}, a.instance, make_pilot)  # fmt: skip
+            {"scenario": sc.to_dict(), "navigator": a.navigator, "speed": a.speed}, a.instance, make_pilot, end_at)  # fmt: skip
         raise SystemExit
     fly(ASTANA, a.name, a.height, a.cut_after, a.speed, a.limit, instance=a.instance)
