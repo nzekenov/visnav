@@ -17,7 +17,7 @@ MIN_TRACKS = 25
 INLIER_M = 0.5  # ground-plane agreement between tracked points
 # Filter
 PARTICLES = 2000
-STEP_NOISE = 0.04  # metres per square root of metre travelled
+STEP_NOISE = 0.15  # metres per square root of metre travelled
 SCALE_STD = 0.02  # height error makes every step too long or short by this fraction
 YAW_STD_DEG = 2.0  # compass and camera mounting error
 YAW_WALK_DEG = 0.05  # how fast that error may change, per square root of second
