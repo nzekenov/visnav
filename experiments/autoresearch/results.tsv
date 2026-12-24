@@ -16,3 +16,4 @@ fbf166d	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
 8905dc4	23.295	41.981	discard	looser agreement between tracked points, 0.5 to 1 m
 b194a61	38.521	93.110	discard	heading error wanders slower, 0.05 to 0.02
 8bcf296	22.367	48.206	discard	trust the heading of a fix more, 2 to 1.5 deg
+b9d6c10	23.296	44.657	discard	trust fixes less, 4 to 5 m
