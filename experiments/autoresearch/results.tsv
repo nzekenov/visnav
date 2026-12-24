@@ -5,3 +5,4 @@ ce1239d	26.010	47.999	discard	restarted particles start with tiny weight, so rec
 40b64cc	54.592	198.565	discard	wider prior on step scale, 2% to 4%
 e0f0f9b	28.263	44.480	discard	heading error may wander faster, 0.05 to 0.2 deg per root second
 0ecd055	21.233	41.883	keep	more step noise, 0.04 to 0.15
+ce2b63d	23.596	38.941	discard	trust fixes more, 4 to 3 m
