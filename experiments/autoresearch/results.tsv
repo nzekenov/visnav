@@ -1,3 +1,4 @@
 commit	score	worst	status	description
 e2a682c	51.661	245.454	keep	baseline
 ac2ea6f	23.290	47.817	keep	reject matches bunched in a small area (narrow-side spread under 10 m)
+ce1239d	26.010	47.999	discard	restarted particles start with tiny weight, so recovery needs two agreeing fixes
