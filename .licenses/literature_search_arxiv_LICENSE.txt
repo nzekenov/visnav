@@ -1,2 +1,0 @@
-2026-12-24T21:36:16+05:00
-User notification: check arXiv API terms at https://info.arxiv.org/help/api/index.html and always check the license of each paper retrieved for restrictions.

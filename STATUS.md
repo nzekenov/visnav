@@ -47,3 +47,4 @@ Every item in PROGRAM.md's definition of done is met.
   the west, the symmetrical square `fountain_900` can match about 200 m off, and one such match is believed for 1 to 4 s
   although it contradicts a confident position. Requiring a second agreeing match was tried in tuning (experiment 3)
   and scored worse there, because none of the development flights showed this.
+- Published on GitHub at the owner's request (2026-12-25), which lifts the "do not push" limit in PROGRAM.md for that.

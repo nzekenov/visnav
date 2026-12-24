@@ -151,7 +151,6 @@ decisions. [PROGRAM.md](PROGRAM.md) holds the rules it worked under.
 ## Data and licences
 
 - **Code: [MIT](LICENSE).** Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).
-  The arXiv search skill in `.claude/` is Google DeepMind's, under [its own licence](.licenses/literature_search_arxiv_LICENSE.txt).
 
 - Photos: [fMoW](https://github.com/fMoW/dataset), DigitalGlobe. **Non-commercial**, attribution, share-alike.
   Images and videos made from them, including the ones above, carry the same terms.
