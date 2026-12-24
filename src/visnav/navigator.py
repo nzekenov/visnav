@@ -20,7 +20,7 @@ PARTICLES = 2000
 STEP_NOISE = 0.15  # metres per square root of metre travelled
 SCALE_STD = 0.02  # height error makes every step too long or short by this fraction
 YAW_STD_DEG = 2.0  # compass and camera mounting error
-YAW_WALK_DEG = 0.05  # how fast that error may change, per square root of second
+YAW_WALK_DEG = 0.02  # how fast that error may change, per square root of second
 COAST_ACCEL = 1.5  # m/s^2 of unknown motion while the camera is blind
 # Map fixes
 MATCH_EVERY_S = 1.0
@@ -96,6 +96,9 @@ class Navigator:
         inliers = near[near.sum(1).argmax()]
         if inliers.sum() < MIN_TRACKS:
             return None
+        # Seen from a level view the ground cannot turn. If it seems to, PX4's heading has wandered.
+        a, b = a[inliers] - a[inliers].mean(0), b[inliers] - b[inliers].mean(0)
+        self.yaw -= np.arctan2((a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum(), (a * b).sum())
         return d[inliers].mean(0)
 
     def _move(self, step, extra: float) -> None:
