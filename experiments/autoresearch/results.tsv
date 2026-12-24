@@ -12,3 +12,4 @@ fbf166d	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
 8a8abdf	18.870	40.965	discard	no coasting when blind below 3 m
 46155b1	19.013	40.870	discard	try matching with less expected overlap, 15% to 8%
 5f2faad	21.380	41.008	discard	heading error may wander a little faster, 0.05 to 0.1
+473c1e9	21.304	46.632	discard	still more step noise, 0.15 to 0.3
