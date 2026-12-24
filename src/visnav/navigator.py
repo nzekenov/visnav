@@ -28,7 +28,6 @@ MIN_OVERLAP = 0.15  # share of the view expected to show a mapped patch
 FIX_INLIERS = 60
 FIX_INLIER_SHARE = 0.4
 FIX_TOLERANCE_M = 3.0
-FIX_MIN_SPREAD_M = 10.0  # false matches bunch up in one small area of the view
 FIX_MAX_SCALE = 0.08
 FIX_MAX_TURN_DEG = 8.0
 FIX_STD_M = 4.0
@@ -158,10 +157,9 @@ class Navigator:
         )
         if A is None or inl.sum() < max(FIX_INLIERS, FIX_INLIER_SHARE * len(a)):
             return None
-        spread = np.linalg.eigvalsh(np.cov(a[inl.ravel() > 0].T))[0] ** 0.5  # across the narrow side
         scale = np.hypot(A[0, 0], A[1, 0])
         turn = np.arctan2(A[1, 0], A[0, 0])
-        if spread < FIX_MIN_SPREAD_M or abs(scale - 1) > FIX_MAX_SCALE or abs(np.degrees(turn)) > FIX_MAX_TURN_DEG:
+        if abs(scale - 1) > FIX_MAX_SCALE or abs(np.degrees(turn)) > FIX_MAX_TURN_DEG:
             return None
         return A[:, 2], turn
 
