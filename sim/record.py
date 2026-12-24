@@ -14,7 +14,7 @@ from gz.msgs10.pose_v_pb2 import Pose_V
 from gz.transport13 import Node
 from PIL import Image as Pil
 
-WORLD, MODEL = "astana", "x500_mono_cam_down_0"
+WORLD, MODEL = "astana", os.environ["MODEL"]
 FRAME_PERIOD = float(os.environ.get("FRAME_PERIOD", "0.5"))
 out = sys.argv[1]
 os.makedirs(f"{out}/frames", exist_ok=True)
@@ -46,7 +46,9 @@ def on_image(msg):
         return
     last["frame"] = t
     img = Pil.frombytes("RGB", (msg.width, msg.height), msg.data)
-    img.save(f"{out}/frames/{round(t * 1000):08d}.jpg", quality=90)
+    name = f"{out}/frames/{round(t * 1000):08d}"
+    img.save(f"{name}.tmp", format="JPEG", quality=88)
+    os.rename(f"{name}.tmp", f"{name}.jpg")  # readers never see half a file
 
 
 def stop(*_):

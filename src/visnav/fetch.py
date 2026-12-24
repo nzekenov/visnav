@@ -1,7 +1,11 @@
-"""Download OpenStreetMap as it was on the photo date, and a Sentinel-2 colour image."""
+"""Download the satellite photos, OpenStreetMap as it was on the photo date, and Sentinel-2 colours.
+
+python -m visnav.fetch photos|osm|sentinel
+"""
 
 import json
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -11,9 +15,10 @@ from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 
-from visnav.area import ASTANA, Area
+from visnav.area import ASTANA, ROOT, Area
 
 AGENT = {"User-Agent": "visnav/0.1"}
+FMOW = "https://spacenet-dataset.s3.amazonaws.com/Hosted-Datasets/fmow/fmow-rgb/"
 
 
 def _bbox(area: Area) -> tuple[float, float, float, float]:
@@ -74,5 +79,26 @@ def sentinel(area: Area) -> None:
     print("sentinel date:", date)
 
 
+def photos(area: Area) -> None:
+    """Satellite photos from the fMoW dataset (non-commercial licence, saved next to them)."""
+    out = area.dir / "fmow"
+    out.mkdir(parents=True, exist_ok=True)
+    sites = json.loads((ROOT / "experiments/01_astana_matching/sites.json").read_text())
+    for key in ["LICENSE", *(s["key"] for s in sites)]:
+        file = out / key.replace("/", "_")
+        if not file.exists():
+            req = urllib.request.Request(FMOW + key, headers=AGENT)
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    data = r.read()
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                print("not in the archive, skipped:", key)  # expected for a few; none is used
+                continue
+            file.write_bytes(data)
+    print(f"{len(list(out.glob('*.jpg')))} of {len(sites)} photos in {out}")
+
+
 if __name__ == "__main__":
-    {"osm": osm, "sentinel": sentinel}[sys.argv[1]](ASTANA)
+    {"osm": osm, "sentinel": sentinel, "photos": photos}[sys.argv[1]](ASTANA)

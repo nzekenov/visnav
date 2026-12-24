@@ -281,7 +281,8 @@ def world_sdf(area: Area, names: list[str]) -> str:
       <real_time_update_rate>250</real_time_update_rate>
     </physics>
     <gravity>0 0 -9.8</gravity>
-    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <wind><linear_velocity>0 0 0</linear_velocity></wind>
+    <magnetic_field>3.2858e-06 1.8584e-05 -5.4551e-05</magnetic_field>
     <atmosphere type="adiabatic"/>
     <scene>
       <grid>false</grid>

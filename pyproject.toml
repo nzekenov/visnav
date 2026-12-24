@@ -9,12 +9,16 @@ dependencies = [
   "opencv-python-headless",
   "pymavlink",
   "pyproj",
+  "pyulog",
   "rasterio",
   "shapely",
 ]
 
+[project.optional-dependencies]
+gpu = ["romav2"]
+
 [dependency-groups]
-dev = ["pyulog", "pytest", "ruff"]
+dev = ["pytest", "ruff"]
 
 [build-system]
 requires = ["hatchling"]
