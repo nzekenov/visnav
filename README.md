@@ -1,60 +1,126 @@
 # visnav: finishing a drone mission after GPS is jammed
 
-A PX4 drone flies over central Astana, loses GPS mid-mission, and has to finish using its
-camera, motion sensors and an out-of-date satellite map.
+A PX4 drone flies a mission over central Astana. Partway through, GPS disappears for good. It finishes
+the route and lands at home using a downward camera, its motion sensors and an old satellite map.
+Everything here is simulated, except for one test on real drone photos.
 
-![Baseline flights](docs/baseline.jpg)
+**[Watch the demo (MP4, 30 seconds)](docs/demo.mp4)**
 
-## Status
+![One held-out mission flown three ways](docs/flight.png)
 
-- [x] Photo-based 3D world of central Astana in Gazebo, with PX4 v1.18 flying in it
-- [x] Baseline: what PX4 does when GPS disappears
-- [x] Map matching on simulated flight frames (offline)
-- [ ] Visual odometry between photo patches
-- [ ] Particle filter feeding position fixes to PX4, closing the loop
-- [ ] Planner that routes by where the drone can locate itself
-- [ ] Tests on real drone footage
+## Result
 
-## Results so far (2026-12-24, calm air)
+Twelve missions that were never used for tuning, each flown three ways in real time. Routes, wind (up to 8 m/s),
+moment of GPS loss, camera misalignment, height error, exposure, blur and noise differ per mission.
 
-| Flight | Outcome | PX4's position error |
-|---|---|---|
-| With GPS | 5.7 km route finished, landed at home | 1.2 m median, 1.5 m max |
-| GPS cut at the third stop | Mission abandoned after 4 s, landed 1.2 km from the cut | 9.1 km at touchdown |
+@@TABLE@@
 
-Map matching with RoMa v2 on 60 frames from the GPS flight, starting from a guess up to 60 m off in
-each direction: 60 of 60 located, 3.7 m median and 5.0 m 90th-percentile error, and none of 15
-wrong-place tests accepted. This is not yet connected to the drone.
+Success means the whole route was flown, the drone was within 25 m of its true position at every stop, and it
+landed within 25 m of home. The range is a 95% interval: twelve flights cannot prove a rate more exactly.
+
+![Where all flights landed](docs/held_out.png)
+
+@@RESULTS@@
+
+## How it works
+
+```
+camera ──► motion between photos ──┐
+PX4 attitude, barometer ───────────┼──► particle filter ──► position and speed ──► PX4
+camera ──► match to old map (RoMa v2) ─┘    (2000 guesses)
+```
+
+1. **Between known places** it tracks points on the ground from photo to photo. With PX4's tilt and
+   height, that gives metres flown. The error grows by up to about 3.5 m per 100 m.
+2. **Over a mapped place** a neural network (RoMa v2) matches the camera view to the satellite photo. Bunched-up
+   or rotated matches are refused.
+3. **A particle filter** keeps 2000 guesses of position, scale and heading error, and combines both.
+4. **PX4 flies as usual.** It gets the position through its normal external-vision input. Its mission
+   and safety logic are unmodified; only settings were changed.
 
 ## How the test stays honest
 
-- The ground shows photos from **28 May 2016**; the onboard map holds photos from **29 September 2016**.
-- Photos exist for 8 separate patches (6.6% of the area). Everything between them is generated from
-  OpenStreetMap and Sentinel-2 colours, and is **never** in the map. A test enforces this.
+- The ground shows photos from **28 May 2016**; the drone carries photos from **29 September 2016**.
+- The map covers only 8 separate patches, **6.6% of the area**. The ground between them is generated from
+  OpenStreetMap and Sentinel-2 colours and is never in the map. A test enforces this.
+- The navigator never sees the true position. The simulator records it separately, for scoring.
+- Tuning used six other flights. The code was then frozen (git tag `frozen-before-held-out`) and the twelve
+  missions were flown once. Flights in which the simulator lost motion data would not count; none did.
 
-Known limits: photo patches are flat, so tall buildings there show no parallax; most building heights
-are guesses; terrain is flat; there is no wind yet; matching uses true attitude plus noise.
+## Tuning
+
+Method after [karpathy/autoresearch](https://github.com/karpathy/autoresearch): one editable file, one fixed score,
+keep or revert. It took 19 experiments, of which 5 were kept (the first is the starting point), and stopped after
+10 in a row without gain. All are listed in [results.tsv](experiments/autoresearch/results.tsv).
+
+![Tuning history](docs/tuning.png)
+
+## Does planning through photo patches help?
+
+Yes, on average. Between patches the error grows with distance, so the planner (`planner.py`) looks for the shortest
+route on which the predicted error stays below 35 m. Six start and goal pairs were picked by a rule fixed before flying,
+and each was flown both ways without GPS from the start point.
+
+| Mean of six pairs | Straight line | Through photo patches |
+|---|---|---|
+| Position error at the goal | 34 m | **10 m** |
+| Largest error on the way | 34 m | **18 m** |
+| Distance flown | 1.91 km | 2.34 km (+22%) |
+
+![Planner comparison](docs/planner.png)
+
+It lowered the largest error in four of six cases. In the other two, the straight line did better than predicted and the
+detour gained nothing. The rule only picks pairs where the planner predicts a benefit; six of the twelve pairs
+considered qualified. Per-flight numbers are in [results.json](experiments/05_planner/results.json).
+
+## Real drone photos
+
+The same matcher and rules on 77 real photos from a public drone survey in Ohio, against a USGS aerial photo:
+25 were located, with 9.5 m median error (the photos' own GPS is only good to a few metres). None of
+the 77 was accepted when shown the wrong place. See [the test](experiments/03_real_footage/README.md).
+
+## What this does not show
+
+- **No real flight.** Simulated cameras and air are kinder than real ones. Two thirds of the real photos were
+  refused, so map fixes would be rarer in reality.
+- **A known flaw.** One symmetrical square can match 200 m off, and the navigator then believes a single match over
+  its own confident position. This happened briefly (up to about 4 s) in two of the twelve flights. Left
+  unfixed on purpose, because fixing it after seeing these flights would have spoiled the test.
+- **Easy ground.** The simulated terrain is flat, and buildings inside photo patches are flat too. The compass is
+  assumed undisturbed, which steel and power lines can break.
+- **Daylight and similar seasons only.** No snow, night, fog or low clouds.
+- **GPS loss, not spoofing.** The drone is told that GPS is gone; it does not detect false signals.
+- **Desktop computer.** The matcher ran on an RTX 4080. Speed on an onboard computer was not measured.
 
 ## Run it
 
-Needs Linux, Docker, an NVIDIA GPU and [uv](https://docs.astral.sh/uv/). No sudo or NVIDIA Container Toolkit.
+Needs Linux, Docker, an NVIDIA GPU with 6 GB free, about 12 GB of disk and [uv](https://docs.astral.sh/uv/).
+No sudo or NVIDIA Container Toolkit. The network weights download on first use.
 
 ```bash
-uv sync
+uv sync --extra gpu --extra report
 docker build -t visnav-sim sim
-uv run python -m visnav.fetch osm && uv run python -m visnav.fetch sentinel
+for part in photos osm sentinel; do uv run python -m visnav.fetch $part; done
 uv run python -m visnav.build_world
-uv run python -m visnav.fly --name with_gps --limit 220
-uv run python -m visnav.fly --name gps_cut --cut-after 3 --limit 150
-uv run python -m visnav.score with_gps gps_cut
-env -u PYTHONPATH uv run pytest      # PYTHONPATH from ROS 2 breaks pytest
+env -u PYTHONPATH uv run pytest            # PYTHONPATH from ROS 2 breaks pytest
+
+uv run python -m visnav.fly --seed 101 --navigator map        # one mission, about 12 minutes
+uv run python -m visnav.evaluate runs/live_map_101
+uv run python -m visnav.video live_map_101 demo.mp4
 ```
 
-The fMoW photos must be in `data/astana/fmow/`; a download script is still to be written.
+| To repeat | Command | Time |
+|---|---|---|
+| All held-out flights | `experiments/04_held_out/run.sh` | about 2.5 hours |
+| Planner experiment | `uv run python experiments/05_planner/run.py fly`, then `judge` | about 40 minutes |
+| Real photos | `uv run python experiments/03_real_footage/run.py` | a few minutes |
+| Development recordings, then the tuning score | `uv run python -m visnav.fly --seed N` for N = 1 to 6, then `uv run python -m visnav.replay` | 1 hour |
+| Figures | `uv run python -m visnav.figures tuning\|held_out\|planner\|flight out.png` | seconds |
 
 ## Data and licences
 
 - Photos: [fMoW](https://github.com/fMoW/dataset), DigitalGlobe. **Non-commercial**, attribution, share-alike.
-  Images made from them, including the one above, carry the same terms.
+  Images and videos made from them, including the ones above, carry the same terms.
 - Map data © OpenStreetMap contributors, ODbL. Contains modified Copernicus Sentinel data 2017.
-- Research behind the design: [docs/research.md](docs/research.md)
+- Real drone photos: OpenDroneMap Aukerman, CC0. Aerial photo: USGS, public domain.
+- Papers behind the design: [docs/research.md](docs/research.md). Decisions along the way: [STATUS.md](STATUS.md).

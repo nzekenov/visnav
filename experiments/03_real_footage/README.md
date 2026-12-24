@@ -10,8 +10,8 @@ Can the same matcher and the same acceptance rule locate **real** photos, not si
 
 | | |
 |---|---|
-| Photos located | 35 of 77 |
-| Error of those | 10.7 m median, 17.7 m 90th percentile, 23.7 m worst |
+| Photos located | 25 of 77 |
+| Error of those | 9.5 m median, 17.6 m 90th percentile, 23.8 m worst |
 | Accepted when shown the wrong part of the map | 0 of 77 |
 
 What this shows: the matching works on real pictures, and the acceptance rule never accepted a wrong place.
@@ -19,7 +19,11 @@ What it does not show: real flight. These are single photos from another aircraf
 height, over a park rather than a city. The camera's quarter-turn mounting was not documented, so it was
 picked using 6 of the 77 photos. Nothing else was tuned on this data.
 
-More than half the photos were refused. Refusing is safe for the navigator, which carries on by camera
+These numbers are for the final navigator. An earlier version with a looser rule on how widely the matching points
+must be spread (10 m instead of 15 m) located 35 of 77, also with no wrong place accepted. The rule was tightened
+during tuning on simulated flights, not because of this test.
+
+Two thirds of the photos were refused. Refusing is safe for the navigator, which carries on by camera
 odometry until the next fix, but real flights would get fixes less often than simulated ones do.
 
 Run: `python experiments/03_real_footage/run.py` (downloads the photos and the map, needs a GPU).
