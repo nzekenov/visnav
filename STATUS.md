@@ -8,8 +8,8 @@ Updated: 2026-12-25
 | 2. Flight recordings with camera, attitude, barometer; replay evaluator | done: six development flights |
 | 3. Navigator: odometry, map fixes, particle filter | done |
 | 4. Autoresearch tuning on development flights | done: 19 experiments, stopped after 10 in a row without gain; score 51.7 to 18.9 m |
-| 5. Closed loop into PX4 | works on development flight 5 (GPS cut at stop 1, 5.6 km without it); final rehearsal flying |
-| 6. Held-out flights and baselines | `experiments/04_held_out/run.sh`, not started |
+| 5. Closed loop into PX4 | works: three development flights out of three succeeded with the final code or the one before it |
+| 6. Held-out flights and baselines | flying since 2026-12-25 01:50: `experiments/04_held_out/run.sh` (resumable; just start it again). Code frozen at tag `frozen-before-held-out` |
 | 7. Planner experiment | `experiments/05_planner/run.py`, not started |
 | 8. Real drone images | done: `experiments/03_real_footage/` |
 | 9. Report, video, fresh-clone check | to do |

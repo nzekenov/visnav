@@ -2,9 +2,20 @@
 
 Searched 2026-12-24 through the arXiv API, partly with the `literature-search-arxiv` skill (Google DeepMind, commit 370f8f3).
 Depth: "full" = main text fetched and summarised by a tool; "abstract" = abstract only.
-Numbers are the authors' own. Nothing here has been reproduced on our hardware yet.
+Numbers are the authors' own. Of these methods only RoMa v2 was run in this project.
 
-## Design decisions
+## What was built instead
+
+The table below is the plan from before any code. Three parts changed:
+
+- **Matcher:** RoMa v2 only. R2Loc has no declared licence, so it was not used.
+- **Relative motion:** planar tracking with PX4's attitude and barometric height, not OpenVINS. From 120 m over
+  nearly flat ground this is much simpler, and its error could be measured directly.
+- **PX4 input:** MAVLink ODOMETRY (external vision), which also carries speed, not auxiliary global position.
+
+Spoofing detection was not built. The planner was tested as an experiment, as planned.
+
+## Design decisions (before building)
 
 | Part | Decision | Evidence |
 |---|---|---|
