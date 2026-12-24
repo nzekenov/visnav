@@ -35,6 +35,7 @@ FIX_STD_M = 4.0
 FIX_YAW_STD_DEG = 1.0
 FIX_OUTLIER = 0.02
 RECOVER_SHARE = 0.1  # particles restarted at a fix that hardly any particle believes
+RECOVER_WEIGHT = 0.001  # their weight before that fix counts: one alone cannot win, two can
 
 
 @dataclass
@@ -139,7 +140,7 @@ class Navigator:
             self.p[i] = fix + self.rng.normal(0, FIX_STD_M / 2, (len(i), 2))
             self.yaw[i] = turn + self.rng.normal(0, np.radians(FIX_YAW_STD_DEG), len(i))
             support[i] = np.exp(-0.5 * ((self.p[i] - fix) ** 2).sum(1) / FIX_STD_M**2)
-            self.w[i] = 1 / PARTICLES
+            self.w[i] = RECOVER_WEIGHT / PARTICLES
         heading = np.exp(-0.5 * ((self.yaw - turn) / np.radians(FIX_YAW_STD_DEG)) ** 2)
         self.w *= FIX_OUTLIER + support * heading
         self.w /= self.w.sum()
