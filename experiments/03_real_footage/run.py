@@ -10,9 +10,12 @@ python experiments/03_real_footage/run.py
 import io
 import json
 import re
+import shutil
+import tempfile
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import cv2
@@ -26,6 +29,7 @@ from visnav.area import ROOT
 HERE = Path(__file__).parent
 DATA = ROOT / "data/real/aukerman"
 SENSOR_W_MM, FOCAL_MM = 6.17, 4.45  # Sony WX220
+PHOTOS = "https://codeload.github.com/OpenDroneMap/odm_data_aukerman/zip/refs/heads/master"
 SITE = (41.3040, -81.7520)
 SERVER = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?"
 GROUND_M = 276.0  # USGS elevation of the site above sea level
@@ -35,6 +39,24 @@ GSD = matcher.GSD
 VIEW_M = 150.0  # the drone flew at about 100 m, so its photos cover less ground than in Astana
 CROP_M = 300.0  # part of the map searched
 SEARCH_M = 60.0  # the position guess is off by up to this much east and north
+
+
+def download() -> None:
+    """The drone photos, about 400 MB, from OpenDroneMap's public repository."""
+    if (DATA / "images").exists():
+        return
+    DATA.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(PHOTOS, timeout=120) as r:
+            shutil.copyfileobj(r, tmp)
+        with zipfile.ZipFile(tmp) as z:
+            for name in z.namelist():
+                parts = Path(name).parts[1:]  # drop the archive's own top folder
+                if parts and not name.endswith("/") and (parts[0] == "images" or parts[0].startswith("license")):
+                    file = DATA / parts[0] if len(parts) == 1 else DATA / "images.part" / parts[-1]
+                    file.parent.mkdir(exist_ok=True)
+                    file.write_bytes(z.read(name))
+    (DATA / "images.part").rename(DATA / "images")
 
 
 def tf():
@@ -128,6 +150,7 @@ class Map:
 
 
 def main() -> None:
+    download()
     matcher.VIEW_M = VIEW_M
     ref, shots = reference(), photos()
     m = matcher.Matcher(None)
