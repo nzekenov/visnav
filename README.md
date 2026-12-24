@@ -13,21 +13,37 @@ Everything here is simulated, except for one test on real drone photos.
 Twelve missions that were never used for tuning, each flown three ways in real time. Routes, wind (up to 8 m/s),
 moment of GPS loss, camera misalignment, height error, exposure, blur and noise differ per mission.
 
-@@TABLE@@
+| After losing GPS | Missions completed | Typical position error | Landed from home (median, worst) |
+|---|---|---|---|
+| **Camera + map (this project)** | **12 of 12** (76–100%) | 7 m | 10 m, 23 m |
+| Camera only, no map | 1 of 12 (1–35%) | 35 m | 42 m, 69 m |
+| Plain PX4, default settings | 0 of 12 (0–24%) | 90 m | 1,291 m, 2,476 m |
 
 Success means the whole route was flown, the drone was within 25 m of its true position at every stop, and it
 landed within 25 m of home. The range is a 95% interval: twelve flights cannot prove a rate more exactly.
 
 ![Where all flights landed](docs/held_out.png)
 
-@@RESULTS@@
+- The twelve successful missions covered **59 km without GPS**. At the 49 stops flown after GPS was lost, the drone was
+  4.9 m off (median) and never more than 12.4 m.
+- **Between** mapped places the error grows. In ten flights it peaked at 11 to 44 m. In the other two it
+  jumped to almost 200 m for up to about 4 seconds (see [the known flaw](#what-this-does-not-show)).
+- Plain PX4 stops the mission and lands wherever it is, which is what it is designed to do.
+- With GPS lost at stop 3, the goal set at the start, a development mission also succeeded: 4.1 km without GPS,
+  landed 9 m from home ([stop3.json](experiments/04_held_out/stop3.json)).
+
+Every flight is listed in [experiments/04_held_out](experiments/04_held_out/README.md).
+
+![The simulated city, the mapped patches, and plain PX4 with and without GPS](docs/baseline.jpg)
+
+*The simulated city. White squares: the only places the drone has photos of. Red: plain PX4 after losing GPS.*
 
 ## How it works
 
 ```
-camera ──► motion between photos ──┐
-PX4 attitude, barometer ───────────┼──► particle filter ──► position and speed ──► PX4
-camera ──► match to old map (RoMa v2) ─┘    (2000 guesses)
+camera ──► motion between photos ──────┐
+PX4 attitude, barometer ───────────────┼──► particle filter ──► position and speed ──► PX4
+camera ──► match to old map (RoMa v2) ─┘
 ```
 
 1. **Between known places** it tracks points on the ground from photo to photo. With PX4's tilt and
@@ -36,7 +52,8 @@ camera ──► match to old map (RoMa v2) ─┘    (2000 guesses)
    or rotated matches are refused.
 3. **A particle filter** keeps 2000 guesses of position, scale and heading error, and combines both.
 4. **PX4 flies as usual.** It gets the position through its normal external-vision input. Its mission
-   and safety logic are unmodified; only settings were changed.
+   and safety logic are unmodified; only settings were changed. One of
+   them is a safety limit: PX4 may keep flying while its position uncertainty is up to 100 m.
 
 ## How the test stays honest
 
@@ -45,7 +62,8 @@ camera ──► match to old map (RoMa v2) ─┘    (2000 guesses)
   OpenStreetMap and Sentinel-2 colours and is never in the map. A test enforces this.
 - The navigator never sees the true position. The simulator records it separately, for scoring.
 - Tuning used six other flights. The code was then frozen (git tag `frozen-before-held-out`) and the twelve
-  missions were flown once. Flights in which the simulator lost motion data would not count; none did.
+  missions were flown once. One flight was repeated because the simulator failed to start and the drone
+  never took off. Flights in which the simulator lost motion data would not count; none did.
 
 ## Tuning
 
@@ -70,7 +88,7 @@ and each was flown both ways without GPS from the start point.
 ![Planner comparison](docs/planner.png)
 
 It lowered the largest error in four of six cases. In the other two, the straight line did better than predicted and the
-detour gained nothing. The rule only picks pairs where the planner predicts a benefit; six of the twelve pairs
+detour's largest error was the higher one. The rule only picks pairs where the planner predicts a benefit; six of the twelve pairs
 considered qualified. Per-flight numbers are in [results.json](experiments/05_planner/results.json).
 
 ## Real drone photos

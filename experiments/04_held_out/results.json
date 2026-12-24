@@ -90,6 +90,29 @@
   "success": true
  },
  {
+  "run": "live_map_105",
+  "navigator": "map",
+  "outcome": "landed",
+  "imu_coverage": 1.0,
+  "valid": true,
+  "stops": 5,
+  "missed": 0,
+  "stop_errors_m": [
+   5.3,
+   5.0,
+   4.9,
+   3.2,
+   10.2
+  ],
+  "landed_from_home_m": 14.8,
+  "error_median_m": 6.2,
+  "error_p95_m": 38.1,
+  "error_max_m": 43.5,
+  "seconds_without_gps": 641,
+  "km_without_gps": 6.39,
+  "success": true
+ },
+ {
   "run": "live_map_106",
   "navigator": "map",
   "outcome": "landed",

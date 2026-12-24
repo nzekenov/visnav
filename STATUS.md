@@ -8,11 +8,19 @@ Updated: 2026-12-25
 | 2. Flight recordings with camera, attitude, barometer; replay evaluator | done: six development flights |
 | 3. Navigator: odometry, map fixes, particle filter | done |
 | 4. Autoresearch tuning on development flights | done: 19 experiments, stopped after 10 in a row without gain; score 51.7 to 18.9 m |
-| 5. Closed loop into PX4 | works: three development flights out of three succeeded with the final code or the one before it |
-| 6. Held-out flights and baselines | flying since 2026-12-25 01:50: `experiments/04_held_out/run.sh` (resumable; just start it again). Code frozen at tag `frozen-before-held-out` |
-| 7. Planner experiment | `experiments/05_planner/run.py`, not started |
+| 5. Closed loop into PX4 | done: GPS cut at stop 3, finished and landed 9.4 m from home (`experiments/04_held_out/stop3.json`) |
+| 6. Held-out flights and baselines | done: camera + map 12/12, camera only 1/12, plain PX4 0/12 |
+| 7. Planner experiment | done: largest error 34 to 18 m for 22% more distance; better in 4 of 6 cases |
 | 8. Real drone images | done: `experiments/03_real_footage/` |
-| 9. Report, video, fresh-clone check | to do |
+| 9. Report, video, fresh-clone check | done: a fresh clone rebuilt an identical world, passed the tests, flew a mission successfully and repeated the real-photo test |
+
+Every item in PROGRAM.md's definition of done is met.
+
+## Possible next steps
+
+- Fix the known flaw below, then prove it on new held-out missions (113 and up), not on 101 to 112.
+- Measure the matcher on an onboard computer such as a Jetson Orin.
+- Relief, winter imagery, spoofing detection, then real hardware.
 
 ## Decisions
 
