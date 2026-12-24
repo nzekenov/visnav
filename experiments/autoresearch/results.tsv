@@ -1,2 +1,3 @@
 commit	score	worst	status	description
 e2a682c	51.661	245.454	keep	baseline
+cfacdee	crash		discard	reject matches bunched in a small area (narrow-side spread under 10 m)
