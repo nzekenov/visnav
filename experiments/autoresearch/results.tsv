@@ -1,2 +1,3 @@
 commit	score	worst	status	description
 e2a682c	51.661	245.454	keep	baseline
+ac2ea6f	23.290	47.817	keep	reject matches bunched in a small area (narrow-side spread under 10 m)
