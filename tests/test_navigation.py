@@ -30,6 +30,14 @@ def test_px4_quaternion_conversion():
     assert (camera.px4_rotation([np.cos(a), 0, np.sin(a), 0]) @ [1, 0, 0])[2] > 0.1
 
 
+def test_attitude_is_interpolated_between_samples_even_across_a_sign_flip():
+    half = np.radians(10)
+    rows = np.array([[0.0, 1, 0, 0, 0], [0.02, -np.cos(half), 0, 0, -np.sin(half)]])
+    q = camera.quaternion_at(0.01, rows)
+    q = q / np.linalg.norm(q)
+    assert np.isclose(2 * np.degrees(np.arctan2(q[3], q[0])), 10, atol=0.01)
+
+
 def _fly(nav, steps=60, speed=10.0, height=120.0):
     """Render a textured ground under a drone flying north-east; return true displacement."""
     rng = np.random.default_rng(0)

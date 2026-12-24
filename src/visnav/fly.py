@@ -14,7 +14,7 @@ import time
 import numpy as np
 from pymavlink import mavutil
 
-from visnav import scenario
+from visnav import camera, scenario
 from visnav.area import ASTANA, ROOT, Area
 from visnav.simulator import Simulator
 
@@ -91,9 +91,9 @@ class Drone:
             if time.time() > end:
                 return None, 0.0
             time.sleep(0.003)
-        att = min(self.attitude[-100:], key=lambda a: abs(a[0] - t))
+        att = camera.quaternion_at(t, np.array(self.attitude[-60:]))
         h = np.array(self.height[-60:])
-        return att[1:], float(np.interp(t, h[:, 0], h[:, 1]))
+        return att, float(np.interp(t, h[:, 0], h[:, 1]))
 
     def send_position(self, xy, v, std: float, resets: int) -> None:
         """Queue an ODOMETRY message; xy and v are east/north."""

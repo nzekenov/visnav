@@ -61,9 +61,8 @@ def replay(seed: int, use_map: bool = True) -> dict:
     pending, rows, matched = [], [], 0
     for f, gray in zip(files, grays, strict=True):
         t = int(f.stem) / 1000
-        k = min(np.searchsorted(att[:, 0], t), len(att) - 1)
         # The navigator assumes a perfectly mounted camera, so its attitude is off by the mount error.
-        R = camera.px4_rotation(att[k, 1:5]) @ mount.T
+        R = camera.px4_rotation(camera.quaternion_at(t, att)) @ mount.T
         h = float(np.interp(t, hgt[:, 0], hgt[:, 1])) * sc.height_scale
         nav.on_frame(t, np.asarray(gray), R, max(h, 0.1))
         while pending and pending[0][0] <= t:

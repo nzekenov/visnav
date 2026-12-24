@@ -27,6 +27,17 @@ def px4_rotation(q) -> np.ndarray:
     return ned @ rotation(q) @ np.diag([1.0, -1.0, -1.0])
 
 
+def quaternion_at(t: float, rows: np.ndarray) -> np.ndarray:
+    """Attitude at time t from rows of (time, w, x, y, z). 20 ms of error here doubles speed noise."""
+    k = int(np.clip(np.searchsorted(rows[:, 0], t), 1, len(rows) - 1))
+    (t0, *q0), (t1, *q1) = rows[k - 1], rows[k]
+    q0, q1 = np.array(q0), np.array(q1)
+    if q0 @ q1 < 0:
+        q1 = -q1
+    a = np.clip((t - t0) / max(t1 - t0, 1e-6), 0, 1)
+    return (1 - a) * q0 + a * q1  # rotation() normalises
+
+
 def euler(deg) -> np.ndarray:
     r, p, y = np.radians(deg)
     cr, sr, cp, sp, cy, sy = np.cos(r), np.sin(r), np.cos(p), np.sin(p), np.cos(y), np.sin(y)
