@@ -35,3 +35,7 @@ Updated: 2026-12-25
 - Google Earth imagery is not used: its terms do not allow storing it or analysing it automatically.
 - Planner experiment uses random start and goal points (rule in `cases.py`, fixed before flying). Between
   photo patches there is one large gap, so routes from patch to patch would all test the same detour.
+- Known weakness found in the held-out flights (101 and 108), deliberately not fixed during them: approached from
+  the west, the symmetrical square `fountain_900` can match about 200 m off, and one such match is believed for 1 to 4 s
+  although it contradicts a confident position. Requiring a second agreeing match was tried in tuning (experiment 3)
+  and scored worse there, because none of the development flights showed this.

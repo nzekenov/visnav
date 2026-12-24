@@ -117,7 +117,7 @@ def flight(out: str, runs=("live_map_101", "live_odometry_101", "live_none_101")
         ax.annotate(str(i), centers[site], ha="center", va="center", color="white", weight="bold",
                     bbox={"boxstyle": "circle", "fc": INK, "ec": "white"})  # fmt: skip
         lim.append(np.array([centers[site]]))
-    ax.annotate("home", (0, 0), xytext=(8, -14), textcoords="offset points",
+    ax.annotate("home", (0, 0), xytext=(-12, 14), textcoords="offset points",
                 bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "none", "alpha": 0.8})  # fmt: skip
     ax.plot(0, 0, "o", ms=8, color=INK, mec="white")
     p = np.vstack(lim)
@@ -125,8 +125,8 @@ def flight(out: str, runs=("live_map_101", "live_odometry_101", "live_none_101")
            xlabel="metres east of home", ylabel="metres north", aspect="equal",
            title="One mission after GPS is lost at stop "
            f"{meta['scenario']['cut_after']} (X = where it landed)")  # fmt: skip
-    ax.legend(frameon=True, edgecolor=GRID, loc="best")
-    ax.annotate("Photos: fMoW, DigitalGlobe", (1, -0.12), xycoords="axes fraction", ha="right", color=MUTED, size=8)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.12), ncols=3)
+    ax.annotate("Photos: fMoW, DigitalGlobe", (1, 0.01), xycoords="axes fraction", ha="right", color=MUTED, size=8)
     plt.savefig(out)
 
 

@@ -1,0 +1,22 @@
+[
+ {
+  "run": "stop3",
+  "navigator": "map",
+  "outcome": "landed",
+  "imu_coverage": 1.0,
+  "valid": true,
+  "stops": 2,
+  "missed": 0,
+  "stop_errors_m": [
+   1.6,
+   6.9
+  ],
+  "landed_from_home_m": 9.4,
+  "error_median_m": 7.2,
+  "error_p95_m": 13.5,
+  "error_max_m": 15.3,
+  "seconds_without_gps": 434,
+  "km_without_gps": 4.07,
+  "success": true
+ }
+]
