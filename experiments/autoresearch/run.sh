@@ -15,8 +15,10 @@ git commit -q --allow-empty -m "Experiment: $1" -m "Co-Authored-By: Claude Opus 
 id=$(git rev-parse --short HEAD)
 if ! out=$(.venv/bin/python -m visnav.replay --workers ${WORKERS:-3} 2>runs/experiment.err); then
   tail -3 runs/experiment.err
-  git reset -q --soft HEAD~1  # not a result: fix the cause and run it again
-  echo "crashed, nothing logged"; exit 1
+  # Not a result. Put the file back, or the change would leak into the next experiment.
+  git show HEAD:src/visnav/navigator.py > runs/crashed_navigator.py
+  git reset -q --soft HEAD~1 && git restore --staged --worktree src/visnav/navigator.py
+  echo "crashed, nothing logged; the change is in runs/crashed_navigator.py"; exit 1
 fi
 echo "$out"
 score=$(echo "$out" | awk '/^score:/{print $2}'); worst=$(echo "$out" | awk '/^worst:/{print $2}')

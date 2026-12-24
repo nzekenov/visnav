@@ -16,6 +16,11 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = ["romav2"]
+report = [
+    "imageio-ffmpeg>=0.8.2",
+    "matplotlib>=3.10.9",
+    "pillow>=12.3.0",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]

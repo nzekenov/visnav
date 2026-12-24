@@ -289,12 +289,14 @@ if __name__ == "__main__":
                    "at the first point and stop at the last")  # fmt: skip
     p.add_argument("--instance", type=int, default=0, help="for parallel simulators")
     p.add_argument("--height", type=float, default=120.0)
-    p.add_argument("--cut-after", type=int)
+    p.add_argument("--cut-after", type=int, help="stop at which GPS is lost; overrides the scenario")
     p.add_argument("--speed", type=float, default=1.0, help="above 1, watch the reported IMU coverage")
     p.add_argument("--limit", type=float, default=900.0, help="wall-clock seconds in the air")
     a = p.parse_args()
     if a.seed is not None:
         sc, end_at = scenario.make(a.seed), None
+        if a.cut_after:
+            sc = dataclasses.replace(sc, cut_after=a.cut_after)
         if a.points:
             points = tuple(tuple(float(v) for v in s.split(",")) for s in a.points.split(";"))
             sc, end_at = dataclasses.replace(sc, route=points, cut_after=1), len(points)

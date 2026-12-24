@@ -7,8 +7,8 @@ Updated: 2026-12-25
 | 1. World, baseline flights, offline matching | done (d0c9265) |
 | 2. Flight recordings with camera, attitude, barometer; replay evaluator | done: six development flights |
 | 3. Navigator: odometry, map fixes, particle filter | done |
-| 4. Autoresearch tuning on development flights | done: 19 experiments, stopped after 10 without gain; score 51.7 to 18.9 m |
-| 5. Closed loop into PX4 | works on development flight 5 (GPS cut at stop 3); final rehearsal flying |
+| 4. Autoresearch tuning on development flights | 18 experiments, score 51.7 to 18.9 m; one more needed for 10 in a row without gain |
+| 5. Closed loop into PX4 | works on development flight 5 (GPS cut at stop 1, 5.6 km without it); final rehearsal flying |
 | 6. Held-out flights and baselines | `experiments/04_held_out/run.sh`, not started |
 | 7. Planner experiment | `experiments/05_planner/run.py`, not started |
 | 8. Real drone images | done: `experiments/03_real_footage/` |
