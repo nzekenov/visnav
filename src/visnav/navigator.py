@@ -21,6 +21,7 @@ STEP_NOISE = 0.15  # metres per square root of metre travelled
 SCALE_STD = 0.02  # height error makes every step too long or short by this fraction
 YAW_STD_DEG = 2.0  # compass and camera mounting error
 YAW_WALK_DEG = 0.05  # how fast that error may change, per square root of second
+LANDING_M = 3.0  # below this the drone moves straight up or down
 COAST_ACCEL = 1.5  # m/s^2 of unknown motion while the camera is blind
 # Map fixes
 MATCH_EVERY_S = 1.0
@@ -68,6 +69,8 @@ class Navigator:
             dt = t - self.prev[0]
             step = self._track(gray, R, height)
             if step is None:
+                if height < LANDING_M:
+                    self.v = np.zeros(2)  # blind close to the ground means take-off or touchdown
                 step = self.v * dt
                 extra = COAST_ACCEL * dt * max(dt, 1.0)
             else:
