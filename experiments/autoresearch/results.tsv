@@ -10,3 +10,4 @@ ce2b63d	23.596	38.941	discard	trust fixes more, 4 to 3 m
 fbf166d	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
 8778c31	20.911	37.095	discard	wider prior on step scale again, 2% to 4%
 8a8abdf	18.870	40.965	discard	no coasting when blind below 3 m
+46155b1	19.013	40.870	discard	try matching with less expected overlap, 15% to 8%
