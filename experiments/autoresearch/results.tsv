@@ -17,3 +17,4 @@ fbf166d	18.870	40.965	keep	stricter spread of matches, 10 to 15 m
 b194a61	38.521	93.110	discard	two changes by mistake: cancel PX4's heading wander with the turn seen by the camera, and slower heading wander, 0.05 to 0.02
 8bcf296	22.367	48.206	discard	trust the heading of a fix more, 2 to 1.5 deg
 b9d6c10	23.296	44.657	discard	trust fixes less, 4 to 5 m
+1153bd7+	22.226	41.098	discard	heading error wanders slower, 0.05 to 0.02, on its own (run in a separate copy, YAW_WALK_DEG = 0.02)
