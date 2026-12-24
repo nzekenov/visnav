@@ -302,4 +302,4 @@ if __name__ == "__main__":
         fly(ASTANA, name, a.height, cut, a.speed, a.limit, sc.route, sc.wind,
             {"scenario": sc.to_dict(), "navigator": a.navigator, "speed": a.speed}, a.instance, make_pilot)  # fmt: skip
         raise SystemExit
-    fly(ASTANA, a.name, a.height, a.cut_after, a.speed, a.limit)
+    fly(ASTANA, a.name, a.height, a.cut_after, a.speed, a.limit, instance=a.instance)
