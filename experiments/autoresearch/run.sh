@@ -13,7 +13,7 @@ best=$(awk -F'\t' '$4=="keep"{b=$2} END{print b}' $log)
 git add src/visnav/navigator.py
 git commit -q --allow-empty -m "Experiment: $1" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 id=$(git rev-parse --short HEAD)
-out=$(.venv/bin/python -m visnav.replay --workers 6 2>/dev/null) || out="score: crash"
+out=$(.venv/bin/python -m visnav.replay --workers ${WORKERS:-3} 2>runs/experiment.err) || { tail -5 runs/experiment.err; out="score: crash"; }
 echo "$out"
 score=$(echo "$out" | awk '/^score:/{print $2}'); worst=$(echo "$out" | awk '/^worst:/{print $2}')
 if [ "$score" != crash ] && { [ -z "$best" ] || awk "BEGIN{exit !($score < $best)}"; }; then

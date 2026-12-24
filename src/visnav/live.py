@@ -21,8 +21,18 @@ MIN_STD_M = 0.5  # never claim better than this to PX4
 JUMP_M = 8.0  # a larger correction is announced to PX4 as a reset
 
 
+def _turn(v: np.ndarray, angle: float) -> np.ndarray:
+    c, s = np.cos(angle), np.sin(angle)
+    return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]])
+
+
 class LiveNavigator:
     """Threads: one follows the camera, one runs the slow map matching."""
+
+    # Use horizontal position and velocity. Photo to PX4 takes about 75 ms here, plus half the
+    # 200 ms between photos.
+    PX4_PARAMS = {"EKF2_EV_CTRL": 5, "EKF2_EV_DELAY": 175.0}  # noqa: RUF012
+
 
     def __init__(self, drone, run_dir, sc: Scenario, use_map: bool = True):
         self.drone, self.sc, self.use_map = drone, sc, use_map
@@ -67,7 +77,7 @@ class LiveNavigator:
 
     def _follow(self) -> None:
         last = f"{round(self.t0 * 1000):08d}.jpg"
-        resets, shown = 0, None
+        resets, shown, odo = 0, None, None
         while self.running:
             name = self._newest(last)
             if name is None:
@@ -94,8 +104,12 @@ class LiveNavigator:
                 if job:
                     self.jobs.put((job, img, R, h))
             delay = self.drone.now() - t
-            v = self.nav.velocity
-            xy = self.nav.position + v * delay
+            # Speed is an average since the last photo, so it describes the moment halfway between.
+            # Send the position of that same moment; EKF2_EV_DELAY tells PX4 how old it is.
+            step, dt = (self.nav.odometer - odo[1], t - odo[0]) if odo else (np.zeros(2), 0.2)
+            odo = t, self.nav.odometer.copy()
+            step = self.nav.w @ self.nav.scale * _turn(step, self.nav.w @ self.nav.yaw)
+            v, xy = step / dt, self.nav.position - step / 2
             if shown is not None and np.hypot(*(xy - shown[1] - v * (t - shown[0]))) > JUMP_M:
                 resets += 1
             shown = (t, xy)

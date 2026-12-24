@@ -20,7 +20,7 @@ from visnav.simulator import Simulator
 
 mav = mavutil.mavlink
 MIN_IMU_COVERAGE = 0.995  # flights below this say nothing about the navigator
-VEL_STD = 0.4  # m/s, how well camera odometry measures speed
+VEL_STD = 0.6  # m/s, how well camera odometry measures speed
 ROUTE = (
     "hospital_276", "fountain_106", "fountain_115", "shopping_mall_863",
     "fountain_900", "police_station_878", "construction_site_270",
@@ -220,7 +220,7 @@ def fly(area: Area, name: str, height: float, cut_after: int | None, speed: floa
     meta = {"height": height, "cut_after": cut_after, "outcome": "unknown", **(extra or {})}
     d = Drone(instance)
     pilot = make_pilot(d, run) if make_pilot else None
-    with Simulator(area, run, speed, wind, instance) as sim:
+    with Simulator(area, run, speed, wind, instance, pilot and pilot.PX4_PARAMS) as sim:
         try:
             d.wait(lambda: d.mode, 90, "PX4")
             d.wait(lambda: d.pos and d.pos[0] != 0, 60, "a GPS position")
@@ -230,7 +230,6 @@ def fly(area: Area, name: str, height: float, cut_after: int | None, speed: floa
             d.set_param("MPC_XY_CRUISE", 12.0)
             d.set_param("RTL_RETURN_ALT", height)
             if pilot:
-                d.set_param("EKF2_EV_CTRL", 5)  # accept horizontal position and velocity
                 # Between photo patches the uncertainty honestly grows; do not abort the flight for it.
                 d.set_param("COM_POS_FS_EPH", 100.0)
             d.upload(mission(area, height, route))

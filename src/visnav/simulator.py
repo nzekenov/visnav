@@ -35,9 +35,9 @@ PARAMS = {
 
 class Simulator:
     def __init__(self, area: Area, run_dir: Path, speed: float = 1.0, wind=(0.0, 0.0),
-                 instance: int = 0):  # fmt: skip
+                 instance: int = 0, params: dict | None = None):  # fmt: skip
         self.area, self.run_dir, self.speed, self.wind = area, run_dir, speed, wind
-        self.instance = instance
+        self.instance, self.params = instance, {**PARAMS, **(params or {})}
         self.name = f"visnav-sim-{instance}"
         self.gcs_port = 14550 + instance  # PX4 numbers its system id and other ports itself
 
@@ -54,7 +54,7 @@ class Simulator:
         cmd = ["docker", "run", "-d", "--rm", "--name", self.name, "--network", "host", *gpu_args()]
         cmd += ["-e", "HEADLESS=1", "-e", f"GZ_PARTITION={self.name}"]
         cmd += ["-e", "PX4_SIM_MODEL=gz_x500_mono_cam_down"]
-        for k, v in PARAMS.items():
+        for k, v in self.params.items():
             cmd += ["-e", f"PX4_PARAM_{k}={v}"]
         cmd += ["-e", f"PX4_GZ_WORLD={a.name}", "-e", f"PX4_SIM_SPEED_FACTOR={self.speed}"]
         cmd += ["-v", f"{world}:{px4}/worlds/{a.name}.sdf:ro"]
