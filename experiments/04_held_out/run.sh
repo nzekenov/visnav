@@ -7,8 +7,9 @@ fly() { # seed navigator instance
   run=runs/live_$2_$1
   grep -qs '"imu_coverage"' $run/flight.json && return
   timeout 1100 .venv/bin/python -m visnav.fly --seed $1 --navigator $2 --instance $3 > runs/held_$2_$1.log 2>&1
-  # 0.6 GB of photos per flight do not fit on this disk; one flight, chosen beforehand, keeps them for the video.
+  # Photos (0.6 GB per flight) do not fit on this disk; one flight, chosen beforehand, keeps them for the video.
   [ $run = runs/live_map_101 ] || find $run/frames -name '*.jpg' -delete
+  nice gzip -f $run/px4.ulg
   echo "$1 $2: $(tail -n1 runs/held_$2_$1.log | cut -c1-120)"
 }
 lane() { # instance navigator seeds...

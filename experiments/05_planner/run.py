@@ -47,6 +47,7 @@ def fly() -> None:
                 stdout=log, stderr=subprocess.STDOUT, timeout=1200, check=False)  # fmt: skip
         for f in (ROOT / "runs" / name / "frames").glob("*.jpg"):  # 0.6 GB per flight
             f.unlink()
+        subprocess.run(["gzip", "-f", ROOT / "runs" / name / "px4.ulg"], check=False)
         slots.put(i)
         print(name, "finished", flush=True)
 
