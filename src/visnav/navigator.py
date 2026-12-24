@@ -14,7 +14,7 @@ from visnav.camera import pixels_to_ground
 # Odometry
 FEATURES = 400
 MIN_TRACKS = 25
-INLIER_M = 1.0  # ground-plane agreement between tracked points
+INLIER_M = 0.5  # ground-plane agreement between tracked points
 # Filter
 PARTICLES = 2000
 STEP_NOISE = 0.15  # metres per square root of metre travelled
