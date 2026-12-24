@@ -135,7 +135,23 @@ uv run python -m visnav.video live_map_101 demo.mp4
 | Development recordings, then the tuning score | `uv run python -m visnav.fly --seed N` for N = 1 to 6, then `uv run python -m visnav.replay` | 1 hour |
 | Figures | `uv run python -m visnav.figures tuning\|held_out\|planner\|flight out.png` | seconds |
 
+## Related work
+
+The idea is not new: matching a downward camera to a map and fusing it with odometry in a particle filter goes back at
+least to [Jurevičius et al., 2019](https://arxiv.org/abs/1910.12121) and [Kinnari et al., 2021](https://arxiv.org/abs/2103.14381).
+[A 2026 preprint](https://arxiv.org/abs/2612.00042) does it on ten real survey flights, and
+[wildnav](https://github.com/TIERS/wildnav) is an open implementation of map matching. This project adds a complete,
+rerunnable test: PX4 flies on the estimate, the map covers only scattered patches, and routes are planned around them.
+
+## Built with AI
+
+The code, experiments and this report were written with Claude (Anthropic) working from the author's goals and
+decisions. [PROGRAM.md](PROGRAM.md) holds the rules it worked under.
+
 ## Data and licences
+
+- **Code: [MIT](LICENSE).** Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).
+  The arXiv search skill in `.claude/` is Google DeepMind's, under [its own licence](.licenses/literature_search_arxiv_LICENSE.txt).
 
 - Photos: [fMoW](https://github.com/fMoW/dataset), DigitalGlobe. **Non-commercial**, attribution, share-alike.
   Images and videos made from them, including the ones above, carry the same terms.
