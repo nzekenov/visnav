@@ -24,7 +24,7 @@ YAW_WALK_DEG = 0.05  # how fast that error may change, per square root of second
 COAST_ACCEL = 1.5  # m/s^2 of unknown motion while the camera is blind
 # Map fixes
 MATCH_EVERY_S = 1.0
-MIN_OVERLAP = 0.15  # share of the view expected to show a mapped patch
+MIN_OVERLAP = 0.08  # share of the view expected to show a mapped patch
 FIX_INLIERS = 60
 FIX_INLIER_SHARE = 0.4
 FIX_TOLERANCE_M = 3.0
