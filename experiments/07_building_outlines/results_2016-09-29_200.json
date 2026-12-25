@@ -1,0 +1,1314 @@
+[
+ {
+  "site": "construction_site_270",
+  "date": "2016-05-28",
+  "found_share": 0.52,
+  "real_city": {
+   "error_m": 6975.3,
+   "rank": null,
+   "score": 0.73,
+   "lead": 0.025
+  },
+  "real_2000": {
+   "error_m": 888.5,
+   "rank": null,
+   "score": 0.686,
+   "lead": 0.096
+  },
+  "real_500": {
+   "error_m": 335.2,
+   "rank": null,
+   "score": 0.589,
+   "lead": 0.005
+  },
+  "mirrored_city": {
+   "error_m": 8766.3,
+   "rank": null,
+   "score": 0.707,
+   "lead": 0.029
+  },
+  "mirrored_2000": {
+   "error_m": 699.3,
+   "rank": null,
+   "score": 0.617,
+   "lead": 0.028
+  },
+  "mirrored_500": {
+   "error_m": 637.5,
+   "rank": null,
+   "score": 0.461,
+   "lead": 0.035
+  }
+ },
+ {
+  "site": "construction_site_270",
+  "date": "2016-09-29",
+  "found_share": 0.31,
+  "real_city": {
+   "error_m": 571.3,
+   "rank": null,
+   "score": 0.56,
+   "lead": 0.026
+  },
+  "real_2000": {
+   "error_m": 571.3,
+   "rank": null,
+   "score": 0.56,
+   "lead": 0.026
+  },
+  "real_500": {
+   "error_m": 373.6,
+   "rank": null,
+   "score": 0.474,
+   "lead": 0.001
+  },
+  "mirrored_city": {
+   "error_m": 4246.3,
+   "rank": null,
+   "score": 0.557,
+   "lead": 0.013
+  },
+  "mirrored_2000": {
+   "error_m": 1603.4,
+   "rank": null,
+   "score": 0.5,
+   "lead": 0.007
+  },
+  "mirrored_500": {
+   "error_m": 487.2,
+   "rank": null,
+   "score": 0.485,
+   "lead": 0.018
+  }
+ },
+ {
+  "site": "educational_institution_669",
+  "date": "2016-05-28",
+  "found_share": 0.33,
+  "real_city": {
+   "error_m": 5.5,
+   "rank": 1,
+   "score": 0.687,
+   "lead": 0.213
+  },
+  "real_2000": {
+   "error_m": 5.5,
+   "rank": 1,
+   "score": 0.687,
+   "lead": 0.261
+  },
+  "real_500": {
+   "error_m": 5.5,
+   "rank": 1,
+   "score": 0.687,
+   "lead": 0.307
+  },
+  "mirrored_city": {
+   "error_m": 8806.2,
+   "rank": null,
+   "score": 0.484,
+   "lead": 0.006
+  },
+  "mirrored_2000": {
+   "error_m": 2573.6,
+   "rank": null,
+   "score": 0.438,
+   "lead": 0.007
+  },
+  "mirrored_500": {
+   "error_m": 555.0,
+   "rank": null,
+   "score": 0.326,
+   "lead": 0.029
+  }
+ },
+ {
+  "site": "educational_institution_669",
+  "date": "2016-09-29",
+  "found_share": 0.22,
+  "real_city": {
+   "error_m": 9.4,
+   "rank": 1,
+   "score": 0.762,
+   "lead": 0.28
+  },
+  "real_2000": {
+   "error_m": 9.4,
+   "rank": 1,
+   "score": 0.762,
+   "lead": 0.3
+  },
+  "real_500": {
+   "error_m": 9.4,
+   "rank": 1,
+   "score": 0.762,
+   "lead": 0.389
+  },
+  "mirrored_city": {
+   "error_m": 2250.6,
+   "rank": null,
+   "score": 0.521,
+   "lead": 0.017
+  },
+  "mirrored_2000": {
+   "error_m": 1532.9,
+   "rank": null,
+   "score": 0.438,
+   "lead": 0.003
+  },
+  "mirrored_500": {
+   "error_m": 328.8,
+   "rank": null,
+   "score": 0.424,
+   "lead": 0.031
+  }
+ },
+ {
+  "site": "fountain_106",
+  "date": "2016-05-28",
+  "found_share": 0.04,
+  "real_city": {
+   "error_m": 3753.6,
+   "rank": null,
+   "score": 0.738,
+   "lead": 0.01
+  },
+  "real_2000": {
+   "error_m": 725.1,
+   "rank": null,
+   "score": 0.655,
+   "lead": 0.0
+  },
+  "real_500": {
+   "error_m": 653.4,
+   "rank": null,
+   "score": 0.629,
+   "lead": 0.034
+  },
+  "mirrored_city": {
+   "error_m": 2935.1,
+   "rank": null,
+   "score": 0.689,
+   "lead": 0.004
+  },
+  "mirrored_2000": {
+   "error_m": 2935.1,
+   "rank": null,
+   "score": 0.689,
+   "lead": 0.008
+  },
+  "mirrored_500": {
+   "error_m": 636.4,
+   "rank": null,
+   "score": 0.652,
+   "lead": 0.055
+  }
+ },
+ {
+  "site": "fountain_106",
+  "date": "2016-09-29",
+  "found_share": 0.07,
+  "real_city": {
+   "error_m": 8672.5,
+   "rank": null,
+   "score": 0.853,
+   "lead": 0.005
+  },
+  "real_2000": {
+   "error_m": 1012.4,
+   "rank": null,
+   "score": 0.788,
+   "lead": 0.0
+  },
+  "real_500": {
+   "error_m": 297.7,
+   "rank": null,
+   "score": 0.695,
+   "lead": 0.021
+  },
+  "mirrored_city": {
+   "error_m": 6299.0,
+   "rank": null,
+   "score": 0.85,
+   "lead": 0.011
+  },
+  "mirrored_2000": {
+   "error_m": 1759.6,
+   "rank": null,
+   "score": 0.807,
+   "lead": 0.034
+  },
+  "mirrored_500": {
+   "error_m": 454.2,
+   "rank": null,
+   "score": 0.739,
+   "lead": 0.005
+  }
+ },
+ {
+  "site": "fountain_115",
+  "date": "2016-05-28",
+  "found_share": 0.08,
+  "real_city": {
+   "error_m": 4239.4,
+   "rank": null,
+   "score": 0.937,
+   "lead": 0.001
+  },
+  "real_2000": {
+   "error_m": 1740.5,
+   "rank": null,
+   "score": 0.839,
+   "lead": 0.006
+  },
+  "real_500": {
+   "error_m": 515.7,
+   "rank": null,
+   "score": 0.766,
+   "lead": 0.042
+  },
+  "mirrored_city": {
+   "error_m": 9660.0,
+   "rank": null,
+   "score": 0.944,
+   "lead": 0.002
+  },
+  "mirrored_2000": {
+   "error_m": 1678.4,
+   "rank": null,
+   "score": 0.839,
+   "lead": 0.047
+  },
+  "mirrored_500": {
+   "error_m": 239.2,
+   "rank": null,
+   "score": 0.716,
+   "lead": 0.003
+  }
+ },
+ {
+  "site": "fountain_115",
+  "date": "2016-09-29",
+  "found_share": 0.13,
+  "real_city": {
+   "error_m": 24.8,
+   "rank": 1,
+   "score": 0.774,
+   "lead": 0.016
+  },
+  "real_2000": {
+   "error_m": 24.8,
+   "rank": 1,
+   "score": 0.774,
+   "lead": 0.019
+  },
+  "real_500": {
+   "error_m": 24.8,
+   "rank": 1,
+   "score": 0.774,
+   "lead": 0.079
+  },
+  "mirrored_city": {
+   "error_m": 8092.5,
+   "rank": null,
+   "score": 0.78,
+   "lead": 0.013
+  },
+  "mirrored_2000": {
+   "error_m": 2350.2,
+   "rank": null,
+   "score": 0.739,
+   "lead": 0.002
+  },
+  "mirrored_500": {
+   "error_m": 229.1,
+   "rank": null,
+   "score": 0.722,
+   "lead": 0.026
+  }
+ },
+ {
+  "site": "fountain_132",
+  "date": "2016-05-28",
+  "found_share": 0.01,
+  "real_city": {
+   "error_m": 13281.4,
+   "rank": null,
+   "score": 0.509,
+   "lead": 0.009
+  },
+  "real_2000": {
+   "error_m": 2292.8,
+   "rank": null,
+   "score": 0.503,
+   "lead": 0.002
+  },
+  "real_500": {
+   "error_m": 119.2,
+   "rank": 2,
+   "score": 0.499,
+   "lead": 0.001
+  },
+  "mirrored_city": {
+   "error_m": 13282.6,
+   "rank": null,
+   "score": 0.51,
+   "lead": 0.009
+  },
+  "mirrored_2000": {
+   "error_m": 2474.5,
+   "rank": null,
+   "score": 0.502,
+   "lead": 0.003
+  },
+  "mirrored_500": {
+   "error_m": 574.4,
+   "rank": 3,
+   "score": 0.496,
+   "lead": 0.005
+  }
+ },
+ {
+  "site": "fountain_132",
+  "date": "2016-09-29",
+  "found_share": 0.02,
+  "real_city": {
+   "error_m": 8381.4,
+   "rank": null,
+   "score": 0.781,
+   "lead": 0.003
+  },
+  "real_2000": {
+   "error_m": 1311.5,
+   "rank": 4,
+   "score": 0.782,
+   "lead": 0.001
+  },
+  "real_500": {
+   "error_m": 20.2,
+   "rank": 1,
+   "score": 0.77,
+   "lead": 0.033
+  },
+  "mirrored_city": {
+   "error_m": 8947.2,
+   "rank": null,
+   "score": 0.781,
+   "lead": 0.0
+  },
+  "mirrored_2000": {
+   "error_m": 2960.1,
+   "rank": null,
+   "score": 0.777,
+   "lead": 0.007
+  },
+  "mirrored_500": {
+   "error_m": 28.1,
+   "rank": 1,
+   "score": 0.678,
+   "lead": 0.064
+  }
+ },
+ {
+  "site": "fountain_900",
+  "date": "2016-05-28",
+  "found_share": 0.2,
+  "real_city": {
+   "error_m": 5.2,
+   "rank": 1,
+   "score": 0.747,
+   "lead": 0.017
+  },
+  "real_2000": {
+   "error_m": 5.2,
+   "rank": 1,
+   "score": 0.747,
+   "lead": 0.017
+  },
+  "real_500": {
+   "error_m": 5.2,
+   "rank": 1,
+   "score": 0.747,
+   "lead": 0.017
+  },
+  "mirrored_city": {
+   "error_m": 6174.0,
+   "rank": null,
+   "score": 0.734,
+   "lead": 0.017
+  },
+  "mirrored_2000": {
+   "error_m": 2215.1,
+   "rank": null,
+   "score": 0.701,
+   "lead": 0.009
+  },
+  "mirrored_500": {
+   "error_m": 56.1,
+   "rank": 5,
+   "score": 0.669,
+   "lead": 0.02
+  }
+ },
+ {
+  "site": "fountain_900",
+  "date": "2016-09-29",
+  "found_share": 0.18,
+  "real_city": {
+   "error_m": 9073.1,
+   "rank": null,
+   "score": 0.688,
+   "lead": 0.008
+  },
+  "real_2000": {
+   "error_m": 2214.6,
+   "rank": null,
+   "score": 0.653,
+   "lead": 0.002
+  },
+  "real_500": {
+   "error_m": 404.2,
+   "rank": null,
+   "score": 0.618,
+   "lead": 0.015
+  },
+  "mirrored_city": {
+   "error_m": 9073.3,
+   "rank": null,
+   "score": 0.736,
+   "lead": 0.018
+  },
+  "mirrored_2000": {
+   "error_m": 2688.0,
+   "rank": null,
+   "score": 0.677,
+   "lead": 0.03
+  },
+  "mirrored_500": {
+   "error_m": 846.6,
+   "rank": null,
+   "score": 0.62,
+   "lead": 0.019
+  }
+ },
+ {
+  "site": "gas_station_1051",
+  "date": "2016-05-28",
+  "found_share": 0.15,
+  "real_city": {
+   "error_m": 4071.3,
+   "rank": null,
+   "score": 0.505,
+   "lead": 0.008
+  },
+  "real_2000": {
+   "error_m": 638.4,
+   "rank": 2,
+   "score": 0.497,
+   "lead": 0.009
+  },
+  "real_500": {
+   "error_m": 638.4,
+   "rank": 2,
+   "score": 0.497,
+   "lead": 0.009
+  },
+  "mirrored_city": {
+   "error_m": 4494.7,
+   "rank": null,
+   "score": 0.562,
+   "lead": 0.003
+  },
+  "mirrored_2000": {
+   "error_m": 1293.1,
+   "rank": null,
+   "score": 0.472,
+   "lead": 0.043
+  },
+  "mirrored_500": {
+   "error_m": 709.7,
+   "rank": null,
+   "score": 0.405,
+   "lead": 0.053
+  }
+ },
+ {
+  "site": "gas_station_1051",
+  "date": "2016-09-29",
+  "found_share": 0.16,
+  "real_city": {
+   "error_m": 11774.1,
+   "rank": 2,
+   "score": 0.544,
+   "lead": 0.009
+  },
+  "real_2000": {
+   "error_m": 7.0,
+   "rank": 1,
+   "score": 0.535,
+   "lead": 0.044
+  },
+  "real_500": {
+   "error_m": 7.0,
+   "rank": 1,
+   "score": 0.535,
+   "lead": 0.13
+  },
+  "mirrored_city": {
+   "error_m": 3744.7,
+   "rank": null,
+   "score": 0.56,
+   "lead": 0.023
+  },
+  "mirrored_2000": {
+   "error_m": 1124.8,
+   "rank": null,
+   "score": 0.475,
+   "lead": 0.005
+  },
+  "mirrored_500": {
+   "error_m": 546.5,
+   "rank": null,
+   "score": 0.387,
+   "lead": 0.01
+  }
+ },
+ {
+  "site": "ground_transportation_station_442",
+  "date": "2016-05-28",
+  "found_share": 0.24,
+  "real_city": {
+   "error_m": 6539.7,
+   "rank": null,
+   "score": 0.574,
+   "lead": 0.002
+  },
+  "real_2000": {
+   "error_m": 13.6,
+   "rank": 1,
+   "score": 0.531,
+   "lead": 0.056
+  },
+  "real_500": {
+   "error_m": 13.6,
+   "rank": 1,
+   "score": 0.531,
+   "lead": 0.199
+  },
+  "mirrored_city": {
+   "error_m": 6755.4,
+   "rank": null,
+   "score": 0.579,
+   "lead": 0.008
+  },
+  "mirrored_2000": {
+   "error_m": 1840.6,
+   "rank": null,
+   "score": 0.46,
+   "lead": 0.002
+  },
+  "mirrored_500": {
+   "error_m": 572.7,
+   "rank": 4,
+   "score": 0.381,
+   "lead": 0.035
+  }
+ },
+ {
+  "site": "ground_transportation_station_442",
+  "date": "2016-09-29",
+  "found_share": 0.21,
+  "real_city": {
+   "error_m": 4264.0,
+   "rank": null,
+   "score": 0.624,
+   "lead": 0.008
+  },
+  "real_2000": {
+   "error_m": 11.9,
+   "rank": 1,
+   "score": 0.571,
+   "lead": 0.045
+  },
+  "real_500": {
+   "error_m": 11.9,
+   "rank": 1,
+   "score": 0.571,
+   "lead": 0.077
+  },
+  "mirrored_city": {
+   "error_m": 7112.8,
+   "rank": null,
+   "score": 0.624,
+   "lead": 0.033
+  },
+  "mirrored_2000": {
+   "error_m": 1686.1,
+   "rank": null,
+   "score": 0.522,
+   "lead": 0.053
+  },
+  "mirrored_500": {
+   "error_m": 213.8,
+   "rank": 4,
+   "score": 0.415,
+   "lead": 0.019
+  }
+ },
+ {
+  "site": "hospital_141",
+  "date": "2016-05-28",
+  "found_share": 0.21,
+  "real_city": {
+   "error_m": 9.8,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.209
+  },
+  "real_2000": {
+   "error_m": 9.8,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.219
+  },
+  "real_500": {
+   "error_m": 9.8,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.219
+  },
+  "mirrored_city": {
+   "error_m": 4849.5,
+   "rank": null,
+   "score": 0.577,
+   "lead": 0.019
+  },
+  "mirrored_2000": {
+   "error_m": 1245.9,
+   "rank": null,
+   "score": 0.544,
+   "lead": 0.054
+  },
+  "mirrored_500": {
+   "error_m": 528.0,
+   "rank": null,
+   "score": 0.449,
+   "lead": 0.004
+  }
+ },
+ {
+  "site": "hospital_141",
+  "date": "2016-09-29",
+  "found_share": 0.18,
+  "real_city": {
+   "error_m": 13.6,
+   "rank": 1,
+   "score": 0.768,
+   "lead": 0.186
+  },
+  "real_2000": {
+   "error_m": 13.6,
+   "rank": 1,
+   "score": 0.768,
+   "lead": 0.239
+  },
+  "real_500": {
+   "error_m": 13.6,
+   "rank": 1,
+   "score": 0.768,
+   "lead": 0.246
+  },
+  "mirrored_city": {
+   "error_m": 4931.0,
+   "rank": null,
+   "score": 0.582,
+   "lead": 0.024
+  },
+  "mirrored_2000": {
+   "error_m": 1240.9,
+   "rank": null,
+   "score": 0.538,
+   "lead": 0.086
+  },
+  "mirrored_500": {
+   "error_m": 441.4,
+   "rank": null,
+   "score": 0.382,
+   "lead": 0.006
+  }
+ },
+ {
+  "site": "hospital_276",
+  "date": "2016-05-28",
+  "found_share": 0.22,
+  "real_city": {
+   "error_m": 5.6,
+   "rank": 1,
+   "score": 0.895,
+   "lead": 0.195
+  },
+  "real_2000": {
+   "error_m": 5.6,
+   "rank": 1,
+   "score": 0.895,
+   "lead": 0.199
+  },
+  "real_500": {
+   "error_m": 5.6,
+   "rank": 1,
+   "score": 0.895,
+   "lead": 0.323
+  },
+  "mirrored_city": {
+   "error_m": 2317.5,
+   "rank": null,
+   "score": 0.681,
+   "lead": 0.04
+  },
+  "mirrored_2000": {
+   "error_m": 244.7,
+   "rank": null,
+   "score": 0.528,
+   "lead": 0.001
+  },
+  "mirrored_500": {
+   "error_m": 244.7,
+   "rank": null,
+   "score": 0.528,
+   "lead": 0.022
+  }
+ },
+ {
+  "site": "hospital_276",
+  "date": "2016-09-29",
+  "found_share": 0.19,
+  "real_city": {
+   "error_m": 8.2,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.162
+  },
+  "real_2000": {
+   "error_m": 8.2,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.199
+  },
+  "real_500": {
+   "error_m": 8.2,
+   "rank": 1,
+   "score": 0.785,
+   "lead": 0.236
+  },
+  "mirrored_city": {
+   "error_m": 2314.1,
+   "rank": null,
+   "score": 0.607,
+   "lead": 0.022
+  },
+  "mirrored_2000": {
+   "error_m": 267.4,
+   "rank": 2,
+   "score": 0.517,
+   "lead": 0.001
+  },
+  "mirrored_500": {
+   "error_m": 267.4,
+   "rank": 2,
+   "score": 0.517,
+   "lead": 0.001
+  }
+ },
+ {
+  "site": "parking_lot_or_garage_2027",
+  "date": "2016-05-28",
+  "found_share": 0.31,
+  "real_city": {
+   "error_m": 3951.1,
+   "rank": null,
+   "score": 0.721,
+   "lead": 0.001
+  },
+  "real_2000": {
+   "error_m": 10.0,
+   "rank": 1,
+   "score": 0.605,
+   "lead": 0.018
+  },
+  "real_500": {
+   "error_m": 10.0,
+   "rank": 1,
+   "score": 0.605,
+   "lead": 0.125
+  },
+  "mirrored_city": {
+   "error_m": 6809.7,
+   "rank": null,
+   "score": 0.676,
+   "lead": 0.004
+  },
+  "mirrored_2000": {
+   "error_m": 1830.6,
+   "rank": null,
+   "score": 0.622,
+   "lead": 0.02
+  },
+  "mirrored_500": {
+   "error_m": 192.7,
+   "rank": null,
+   "score": 0.472,
+   "lead": 0.054
+  }
+ },
+ {
+  "site": "parking_lot_or_garage_2027",
+  "date": "2016-09-29",
+  "found_share": 0.26,
+  "real_city": {
+   "error_m": 12.6,
+   "rank": 1,
+   "score": 0.66,
+   "lead": 0.019
+  },
+  "real_2000": {
+   "error_m": 12.6,
+   "rank": 1,
+   "score": 0.66,
+   "lead": 0.043
+  },
+  "real_500": {
+   "error_m": 12.6,
+   "rank": 1,
+   "score": 0.66,
+   "lead": 0.155
+  },
+  "mirrored_city": {
+   "error_m": 6603.4,
+   "rank": null,
+   "score": 0.621,
+   "lead": 0.005
+  },
+  "mirrored_2000": {
+   "error_m": 1818.7,
+   "rank": null,
+   "score": 0.593,
+   "lead": 0.03
+  },
+  "mirrored_500": {
+   "error_m": 205.9,
+   "rank": null,
+   "score": 0.41,
+   "lead": 0.004
+  }
+ },
+ {
+  "site": "parking_lot_or_garage_2089",
+  "date": "2016-05-28",
+  "found_share": 0.28,
+  "real_city": {
+   "error_m": 6.5,
+   "rank": 1,
+   "score": 0.802,
+   "lead": 0.162
+  },
+  "real_2000": {
+   "error_m": 6.5,
+   "rank": 1,
+   "score": 0.802,
+   "lead": 0.208
+  },
+  "real_500": {
+   "error_m": 6.5,
+   "rank": 1,
+   "score": 0.802,
+   "lead": 0.359
+  },
+  "mirrored_city": {
+   "error_m": 2442.4,
+   "rank": null,
+   "score": 0.628,
+   "lead": 0.006
+  },
+  "mirrored_2000": {
+   "error_m": 2066.7,
+   "rank": null,
+   "score": 0.564,
+   "lead": 0.013
+  },
+  "mirrored_500": {
+   "error_m": 806.9,
+   "rank": 2,
+   "score": 0.452,
+   "lead": 0.099
+  }
+ },
+ {
+  "site": "parking_lot_or_garage_2089",
+  "date": "2016-09-29",
+  "found_share": 0.2,
+  "real_city": {
+   "error_m": 9.3,
+   "rank": 1,
+   "score": 0.825,
+   "lead": 0.11
+  },
+  "real_2000": {
+   "error_m": 9.3,
+   "rank": 1,
+   "score": 0.825,
+   "lead": 0.135
+  },
+  "real_500": {
+   "error_m": 9.3,
+   "rank": 1,
+   "score": 0.825,
+   "lead": 0.404
+  },
+  "mirrored_city": {
+   "error_m": 14934.5,
+   "rank": null,
+   "score": 0.741,
+   "lead": 0.057
+  },
+  "mirrored_2000": {
+   "error_m": 2085.3,
+   "rank": null,
+   "score": 0.645,
+   "lead": 0.025
+  },
+  "mirrored_500": {
+   "error_m": 550.9,
+   "rank": null,
+   "score": 0.598,
+   "lead": 0.065
+  }
+ },
+ {
+  "site": "police_station_878",
+  "date": "2016-05-28",
+  "found_share": 0.18,
+  "real_city": {
+   "error_m": 16.0,
+   "rank": 1,
+   "score": 0.881,
+   "lead": 0.181
+  },
+  "real_2000": {
+   "error_m": 16.0,
+   "rank": 1,
+   "score": 0.881,
+   "lead": 0.181
+  },
+  "real_500": {
+   "error_m": 16.0,
+   "rank": 1,
+   "score": 0.881,
+   "lead": 0.287
+  },
+  "mirrored_city": {
+   "error_m": 3135.1,
+   "rank": null,
+   "score": 0.699,
+   "lead": 0.004
+  },
+  "mirrored_2000": {
+   "error_m": 2295.7,
+   "rank": null,
+   "score": 0.695,
+   "lead": 0.043
+  },
+  "mirrored_500": {
+   "error_m": 436.2,
+   "rank": null,
+   "score": 0.653,
+   "lead": 0.114
+  }
+ },
+ {
+  "site": "police_station_878",
+  "date": "2016-09-29",
+  "found_share": 0.19,
+  "real_city": {
+   "error_m": 15.1,
+   "rank": 1,
+   "score": 0.851,
+   "lead": 0.11
+  },
+  "real_2000": {
+   "error_m": 15.1,
+   "rank": 1,
+   "score": 0.851,
+   "lead": 0.117
+  },
+  "real_500": {
+   "error_m": 15.1,
+   "rank": 1,
+   "score": 0.851,
+   "lead": 0.189
+  },
+  "mirrored_city": {
+   "error_m": 3141.9,
+   "rank": null,
+   "score": 0.715,
+   "lead": 0.009
+  },
+  "mirrored_2000": {
+   "error_m": 985.2,
+   "rank": null,
+   "score": 0.683,
+   "lead": 0.016
+  },
+  "mirrored_500": {
+   "error_m": 438.7,
+   "rank": null,
+   "score": 0.668,
+   "lead": 0.082
+  }
+ },
+ {
+  "site": "recreational_facility_4873",
+  "date": "2016-05-28",
+  "found_share": 0.18,
+  "real_city": {
+   "error_m": 8.8,
+   "rank": 1,
+   "score": 0.639,
+   "lead": 0.036
+  },
+  "real_2000": {
+   "error_m": 8.8,
+   "rank": 1,
+   "score": 0.639,
+   "lead": 0.101
+  },
+  "real_500": {
+   "error_m": 8.8,
+   "rank": 1,
+   "score": 0.639,
+   "lead": 0.182
+  },
+  "mirrored_city": {
+   "error_m": 5166.5,
+   "rank": null,
+   "score": 0.601,
+   "lead": 0.019
+  },
+  "mirrored_2000": {
+   "error_m": 759.7,
+   "rank": null,
+   "score": 0.532,
+   "lead": 0.018
+  },
+  "mirrored_500": {
+   "error_m": 292.3,
+   "rank": null,
+   "score": 0.463,
+   "lead": 0.039
+  }
+ },
+ {
+  "site": "recreational_facility_4873",
+  "date": "2016-09-29",
+  "found_share": 0.15,
+  "real_city": {
+   "error_m": 5158.4,
+   "rank": null,
+   "score": 0.614,
+   "lead": 0.027
+  },
+  "real_2000": {
+   "error_m": 12.0,
+   "rank": 1,
+   "score": 0.569,
+   "lead": 0.006
+  },
+  "real_500": {
+   "error_m": 12.0,
+   "rank": 1,
+   "score": 0.569,
+   "lead": 0.006
+  },
+  "mirrored_city": {
+   "error_m": 4686.4,
+   "rank": null,
+   "score": 0.589,
+   "lead": 0.015
+  },
+  "mirrored_2000": {
+   "error_m": 3028.6,
+   "rank": null,
+   "score": 0.557,
+   "lead": 0.02
+  },
+  "mirrored_500": {
+   "error_m": 365.9,
+   "rank": null,
+   "score": 0.401,
+   "lead": 0.011
+  }
+ },
+ {
+  "site": "shopping_mall_201",
+  "date": "2016-05-28",
+  "found_share": 0.08,
+  "real_city": {
+   "error_m": 3280.1,
+   "rank": null,
+   "score": 0.787,
+   "lead": 0.014
+  },
+  "real_2000": {
+   "error_m": 1680.4,
+   "rank": null,
+   "score": 0.671,
+   "lead": 0.01
+  },
+  "real_500": {
+   "error_m": 392.8,
+   "rank": 5,
+   "score": 0.527,
+   "lead": 0.018
+  },
+  "mirrored_city": {
+   "error_m": 5228.8,
+   "rank": null,
+   "score": 0.782,
+   "lead": 0.006
+  },
+  "mirrored_2000": {
+   "error_m": 1649.2,
+   "rank": null,
+   "score": 0.766,
+   "lead": 0.023
+  },
+  "mirrored_500": {
+   "error_m": 414.8,
+   "rank": null,
+   "score": 0.581,
+   "lead": 0.052
+  }
+ },
+ {
+  "site": "shopping_mall_201",
+  "date": "2016-09-29",
+  "found_share": 0.07,
+  "real_city": {
+   "error_m": 7309.3,
+   "rank": null,
+   "score": 0.841,
+   "lead": 0.016
+  },
+  "real_2000": {
+   "error_m": 1981.0,
+   "rank": null,
+   "score": 0.772,
+   "lead": 0.047
+  },
+  "real_500": {
+   "error_m": 376.5,
+   "rank": null,
+   "score": 0.559,
+   "lead": 0.026
+  },
+  "mirrored_city": {
+   "error_m": 8535.0,
+   "rank": null,
+   "score": 0.864,
+   "lead": 0.0
+  },
+  "mirrored_2000": {
+   "error_m": 1333.8,
+   "rank": null,
+   "score": 0.775,
+   "lead": 0.001
+  },
+  "mirrored_500": {
+   "error_m": 226.6,
+   "rank": null,
+   "score": 0.597,
+   "lead": 0.071
+  }
+ },
+ {
+  "site": "shopping_mall_863",
+  "date": "2016-05-28",
+  "found_share": 0.11,
+  "real_city": {
+   "error_m": 6702.5,
+   "rank": null,
+   "score": 0.837,
+   "lead": 0.006
+  },
+  "real_2000": {
+   "error_m": 2031.1,
+   "rank": null,
+   "score": 0.831,
+   "lead": 0.024
+  },
+  "real_500": {
+   "error_m": 438.1,
+   "rank": null,
+   "score": 0.707,
+   "lead": 0.008
+  },
+  "mirrored_city": {
+   "error_m": 3875.0,
+   "rank": null,
+   "score": 0.82,
+   "lead": 0.007
+  },
+  "mirrored_2000": {
+   "error_m": 1163.2,
+   "rank": null,
+   "score": 0.813,
+   "lead": 0.012
+  },
+  "mirrored_500": {
+   "error_m": 693.2,
+   "rank": null,
+   "score": 0.741,
+   "lead": 0.042
+  }
+ },
+ {
+  "site": "shopping_mall_863",
+  "date": "2016-09-29",
+  "found_share": 0.11,
+  "real_city": {
+   "error_m": 6701.1,
+   "rank": null,
+   "score": 0.826,
+   "lead": 0.003
+  },
+  "real_2000": {
+   "error_m": 1164.5,
+   "rank": null,
+   "score": 0.823,
+   "lead": 0.012
+  },
+  "real_500": {
+   "error_m": 439.1,
+   "rank": null,
+   "score": 0.734,
+   "lead": 0.015
+  },
+  "mirrored_city": {
+   "error_m": 4298.8,
+   "rank": null,
+   "score": 0.867,
+   "lead": 0.031
+  },
+  "mirrored_2000": {
+   "error_m": 1161.4,
+   "rank": null,
+   "score": 0.834,
+   "lead": 0.033
+  },
+  "mirrored_500": {
+   "error_m": 632.1,
+   "rank": null,
+   "score": 0.703,
+   "lead": 0.0
+  }
+ }
+]

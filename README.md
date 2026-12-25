@@ -97,6 +97,16 @@ The same matcher and rules on 77 real photos from a public drone survey in Ohio,
 25 were located, with 9.5 m median error (the photos' own GPS is only good to a few metres). None of
 the 77 was accepted when shown the wrong place. See [the test](experiments/03_real_footage/README.md).
 
+## Side experiments
+
+- [Would LightGlue be better than RoMa v2?](experiments/06_lightglue/README.md) No: it is lighter, but it located 34 of
+  77 real drone photos at best, against 51 for RoMa v2 under the same optimistic rule.
+- [Can building outlines alone say where a photo was taken?](experiments/07_building_outlines/README.md) Often: with no
+  starting position, 19 of 32 real satellite photos were placed correctly in 604 km² of Astana. It is not part of the
+  navigator, and not tested on drone video.
+
+![Red: buildings found in the photo. Yellow: OpenStreetMap outlines.](experiments/07_building_outlines/figure.jpg)
+
 ## What this does not show
 
 - **No real flight.** Simulated cameras and air are kinder than real ones. Two thirds of the real photos were

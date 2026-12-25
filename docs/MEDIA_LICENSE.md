@@ -1,6 +1,6 @@
 # Licence for the images and the video
 
-`baseline.jpg`, `flight.png` and `demo.mp4` are **not** covered by the MIT licence of the code.
+`baseline.jpg`, `flight.png`, `demo.mp4` and `experiments/07_building_outlines/figure.jpg` are **not** covered by the MIT licence of the code.
 
 They contain satellite photos from the [Functional Map of the World dataset](https://github.com/fMoW/dataset),
 © DigitalGlobe, modified here: cropped, recoloured, combined with generated ground and drawn over. They are shared
