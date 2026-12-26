@@ -178,6 +178,20 @@ rerunnable test: PX4 flies on the estimate, the map covers only scattered patche
 The code, experiments and this report were written with Claude (Anthropic) working from the author's goals and
 decisions. [PROGRAM.md](PROGRAM.md) holds the rules it worked under.
 
+## Citing
+
+If you use the code, results, figures or trained networks, please cite this project and link to it. GitHub's "Cite this
+repository" button gives the reference in APA and BibTeX:
+
+```bibtex
+@software{zekenov2026visnav,
+  author = {Zekenov, Nurassyl},
+  title  = {visnav: finishing a drone mission after GPS is jammed},
+  year   = {2026},
+  url    = {https://github.com/nzekenov/visnav}
+}
+```
+
 ## Data and licences
 
 - **Code: [MIT](LICENSE).** Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, its results, figures or trained networks, please cite it as below."
+type: software
+title: "visnav: finishing a drone mission after GPS is jammed"
+authors:
+  - family-names: Zekenov
+    given-names: Nurassyl
+repository-code: "https://github.com/nzekenov/visnav"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-26
+keywords: [GPS-denied navigation, visual localization, UAV, PX4, image matching]
