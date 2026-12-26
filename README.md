@@ -192,6 +192,21 @@ repository" button gives the reference in APA and BibTeX:
 }
 ```
 
+## Credits
+
+This project stands on other people's work. Full references are in [docs/REFERENCES.md](docs/REFERENCES.md); if you use the
+matcher, please cite RoMa v2 as well.
+
+- **Matcher:** [RoMa v2](https://arxiv.org/abs/2511.15706) by Edstedt et al. (MIT), which contains Meta's
+  [DINOv3](https://arxiv.org/abs/2508.10104). The compact version adds an encoder based on
+  [DINOv2](https://arxiv.org/abs/2304.07193) (Apache-2.0).
+- **Tracker of experiment 09:** rebuilt from the [PiLoT v2](https://arxiv.org/abs/2606.31098) paper by Liu et al.; not their code.
+- **Compared with:** [LightGlue](https://arxiv.org/abs/2306.13643), [SuperPoint](https://arxiv.org/abs/1712.07629) and
+  [ALIKED](https://arxiv.org/abs/2304.03608).
+- **Flight:** [PX4](https://px4.io), [Gazebo](https://gazebosim.org), [OpenCV](https://opencv.org).
+
+Meta's DINOv3 licence forbids military use, so RoMa v2 and anything here that uses it may not be used for that.
+
 ## Data and licences
 
 - **Code: [MIT](LICENSE).** Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).
@@ -200,4 +215,7 @@ repository" button gives the reference in APA and BibTeX:
   Images and videos made from them, including the ones above, carry the same terms.
 - Map data © OpenStreetMap contributors, ODbL. Contains modified Copernicus Sentinel data 2017.
 - Real drone photos: OpenDroneMap Aukerman, CC0. Aerial photo: USGS, public domain.
+- Test photos of experiment 08: [UAV-VisLoc](https://arxiv.org/abs/2405.11936) by Xu et al., CC BY 4.0. Not included here.
+- Training photos of experiment 08: fMoW, USGS and 1,934 surveys from [OpenAerialMap](https://openaerialmap.org), each
+  credited in [photo_sources.csv](experiments/08_onboard_roma/photo_sources.csv). Not included here.
 - Papers behind the design: [docs/research.md](docs/research.md). Decisions along the way: [STATUS.md](STATUS.md).

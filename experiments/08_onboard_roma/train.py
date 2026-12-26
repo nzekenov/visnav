@@ -17,7 +17,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from slim import USED_LAYERS
-from student import WEIGHTS, Student
+from student import WEIGHTS, Student, share_alike
 
 from visnav.area import ROOT
 
@@ -111,7 +111,7 @@ def main() -> None:
     sites = sorted({p.name.rsplit("_", 1)[0] for p in PHOTOS.glob("*_1.jpg")})
     random.shuffle(sites)
     held = [s for s in sites if not s.startswith("oam")][:36] + [s for s in sites if s.startswith("oamus")][:36]
-    sites = [s for s in sites if s not in set(held)]
+    sites = [s for s in sites if s not in set(held) | share_alike()]
     net = RoMaV2()
     del net.f.blocks[USED_LAYERS:]
     net.requires_grad_(False)

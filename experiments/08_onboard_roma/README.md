@@ -76,6 +76,6 @@ python final_test.py 512 8:truth2                # looks for the zip files in ~/
 
 ## Data and licences
 
-- Training: fMoW (DigitalGlobe, **non-commercial**), OpenAerialMap surveys (CC-BY and similar), USGS aerial photos (public
+- Training: fMoW (DigitalGlobe, **non-commercial**), OpenAerialMap surveys ([credited here](photo_sources.csv)), USGS aerial photos (public
   domain). The trained weights are not published here.
 - Test: UAV-VisLoc v3, CC BY 4.0. Its satellite tiles come from Google Earth, so none of its pictures are shown here.

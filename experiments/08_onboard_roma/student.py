@@ -1,5 +1,7 @@
 """A small encoder for the live view that speaks the same language as RoMa v2's big one."""
 
+import json
+
 import torch
 from torch import nn
 
@@ -29,6 +31,12 @@ class Student(nn.Module):
         out = self.vit.get_intermediate_layers((x - self.mean) / self.std, n=self.taps)
         y = self.head(torch.cat(out, -1)).reshape(len(img), n, n, 2048)
         return [y[..., :1024], y[..., 1024:]]
+
+
+def share_alike() -> set[str]:
+    """Drone photos under CC BY-SA. Left out of training, so that nobody can say the network must carry that licence."""
+    sources = json.loads((ROOT / "data/drone_test/sources.json").read_text())
+    return {s["file"] for s in sources if "SA" in s["licence"]}
 
 
 def load(name: str) -> Student:
