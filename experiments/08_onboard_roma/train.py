@@ -7,6 +7,7 @@ v2's own (frozen) matcher give the same answer. No labels are needed.
 Usage: train.py NAME MINUTES [weight of the matching loss]
 """
 
+import os
 import random
 import sys
 import time
@@ -105,7 +106,7 @@ def main() -> None:
     start_from = sys.argv[3] if len(sys.argv) > 3 else None
     weight = float(sys.argv[4]) if start_from else 0.0
     peak_lr = float(sys.argv[5]) if start_from else LR
-    torch.manual_seed(0)
+    torch.manual_seed(int(os.environ.get("SEED", "0")))  # the held-back places below never change
     random.seed(0)
     sites = sorted({p.name.rsplit("_", 1)[0] for p in PHOTOS.glob("*_1.jpg")})
     random.shuffle(sites)

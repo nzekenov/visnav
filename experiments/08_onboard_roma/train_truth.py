@@ -16,6 +16,7 @@ Usage: train_truth.py NAME MINUTES START LR [PAIRS]
 
 import copy
 import itertools
+import os
 import random
 import sys
 import time
@@ -163,7 +164,7 @@ def main() -> None:
     from romav2 import RoMaV2
 
     name, minutes, start_from, peak_lr = sys.argv[1], float(sys.argv[2]), sys.argv[3], float(sys.argv[4])
-    torch.manual_seed(0)
+    torch.manual_seed(int(os.environ.get("SEED", "0")))  # the held-back places below never change
     random.seed(0)
     sites = sorted({p.name.rsplit("_", 1)[0] for p in PHOTOS.glob("*_1.jpg")})
     random.shuffle(sites)

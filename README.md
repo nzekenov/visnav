@@ -1,16 +1,30 @@
 # visnav: finishing a drone mission after GPS is jammed
 
-A PX4 drone flies a mission over central Astana. Partway through, GPS disappears for good. It finishes
-the route and lands at home using a downward camera, its motion sensors and an old satellite map.
-Everything here is simulated, except for one test on real drone photos.
+A drone loses GPS for good in the middle of a mission. It finishes the route and lands at home using only a
+downward camera, its motion sensors and an old satellite map.
 
-**[Watch the demo (MP4, 30 seconds)](docs/demo.mp4)**
+![A simulated mission over Astana, 20 times real speed](docs/demo.gif)
+
+*A simulated mission over Astana with the PX4 autopilot, 20 times real speed ([video](docs/demo.mp4)).*
+
+- **12 of 12** simulated test missions completed without GPS. Plain PX4: 0 of 12.
+- **613 of 955** real drone photos located on a satellite map by a matcher made smaller and trained for this job. The
+  original RoMa v2: 362.
+- **18 ms** per photo instead of 97 ms, on an RTX 4080.
+
+The flights are simulated and the photos are real; nothing here has flown on a real drone yet.
+
+![Three real drone photos laid on the map where the network puts them](docs/real_photos.jpg)
+
+*Real photos from a survey in Ohio (CC0) on a USGS aerial photo. The original network refused all three; the new version
+located 56 of the 77 photos in this survey, the original 27 (25 in the first test below, with other starting guesses). The bigger test on 955 photos, and its limits, are in
+[experiment 08](experiments/08_onboard_roma/README.md).*
+
+## Simulated missions
 
 ![One held-out mission flown three ways](docs/flight.png)
 
-## Result
-
-Twelve missions that were never used for tuning, each flown three ways in real time. Routes, wind (up to 8 m/s),
+These flights used the original RoMa v2. Twelve missions that were never used for tuning, each flown three ways in real time. Routes, wind (up to 8 m/s),
 moment of GPS loss, camera misalignment, height error, exposure, blur and noise differ per mission.
 
 | After losing GPS | Missions completed | Typical position error | Landed from home (median, worst) |
@@ -91,9 +105,9 @@ It lowered the largest error in four of six cases. In the other two, the straigh
 detour's largest error was the higher one. The rule only picks pairs where the planner predicts a benefit; six of the twelve pairs
 considered qualified. Per-flight numbers are in [results.json](experiments/05_planner/results.json).
 
-## Real drone photos
+## Real drone photos, first test
 
-The same matcher and rules on 77 real photos from a public drone survey in Ohio, against a USGS aerial photo:
+The original RoMa v2 with the same rules on 77 real photos from a public drone survey in Ohio, against a USGS aerial photo:
 25 were located, with 9.5 m median error (the photos' own GPS is only good to a few metres). None of
 the 77 was accepted when shown the wrong place. See [the test](experiments/03_real_footage/README.md).
 

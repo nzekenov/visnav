@@ -32,6 +32,10 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 
 Per-photo errors are in [results.json](results.json).
 
+![Three real drone photos laid on the map](../../docs/real_photos.jpg)
+
+*From an earlier test on 77 photos in Ohio, which was used during development. Drawn by [figure.py](figure.py).*
+
 ## What was changed
 
 1. **Slim** ([slim.py](slim.py)): the image encoder's last six layers are never used, so they are removed. The map is
