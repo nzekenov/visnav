@@ -1,0 +1,77 @@
+# RoMa v2 made smaller and faster, and better at this one job
+
+2026-12-26. The matcher now takes 18 ms instead of 97 ms on an RTX 4080 and about 1 GB of graphics memory. On 955 real
+drone photos it was never tuned on, it located 613 instead of 362.
+
+**Not measured on a Jetson yet.** The aim is an onboard computer, but every time here is from a desktop graphics card.
+
+## Final test
+
+Three drone flights over China from [UAV-VisLoc](https://zenodo.org/records/24442075), against older satellite maps.
+The rules are in [final_test.py](final_test.py) and were fixed before any network saw these photos. Every photo counts.
+"Located" means accepted by the navigator's unchanged rule and within 50 m of the recorded place.
+
+| Version | ms | Located | Yunnan (473) | Zhuxi (338) | Huailai (144) | Best guess within 50 m, no rule |
+|---|---|---|---|---|---|---|
+| Original RoMa v2 | 97 | 362 (38%) | 200 | 151 | 11 | 528 |
+| Slim, original weights | 38 | 366 (38%) | 203 | 151 | 12 | 530 |
+| Slim + small trained encoder | 29 | 603 (63%) | 402 | 155 | 46 | 839 |
+| **The same without the finest stages** | **18** | **613 (64%)** | 407 | 159 | 47 | 844 |
+| Half the matching layers | 21 | 478 (50%) | 312 | 142 | 24 | 824 |
+| Half the layers, no finest stages | 13 | 439 (46%) | 275 | 143 | 21 | 827 |
+| LightGlue + SuperPoint | | 309 (32%) | 187 | 121 | 1 | 524 |
+| LightGlue + ALIKED | | 298 (31%) | 163 | 133 | 2 | 552 |
+
+- The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
+  is 26 points, 95% range 20 to 33.
+- No accepted answer was more than 50 m off, for any version.
+- Every photo was also shown a map of another place, at least 400 m away. Six versions accepted one of 955, the same
+  photo each time (`06_0165.JPG`). By eye, the photo fits that map better than its recorded place, so the record may be
+  wrong. It stays in the count.
+- The gain is large where the ground changed since the map was made, and small in Zhuxi, where the map is about as old as the flight.
+
+Per-photo errors are in [results.json](results.json).
+
+## What was changed
+
+1. **Slim** ([slim.py](slim.py)): the image encoder's last six layers are never used, so they are removed. The map is
+   encoded before take-off. Weights are 16-bit. This alone changes almost nothing in the answers.
+2. **A small encoder for the live picture** ([student.py](student.py)): DINOv2 ViT-S. It first learns to copy the big
+   encoder ([train.py](train.py)), then learns from the true position of each training pair ([train_truth.py](train_truth.py)).
+   The second lesson is what made it better than the original. It includes pictures hanging over the map's edge and maps
+   of lookalike places, where the right answer is "not here".
+3. **Fewer matching layers** made it faster but more often wrong in simulated flights, so this was dropped.
+
+Training: 4,230 places, each with two satellite photos from different dates, or a drone survey with a public aerial
+photo or with itself. A little over two hours in total on one RTX 4080.
+
+## Read this before quoting the numbers
+
+- **It is specialised.** It was trained for looking down at a map; RoMa v2 and LightGlue were not. This does not show a
+  better general matcher.
+- **One training run.** Not yet repeated with other random starts.
+- **The acceptance rule was tuned with RoMa v2**, which is unfair to LightGlue. The last column avoids the rule.
+- **The recorded positions are rough**, good to about 10 to 25 m, hence the 50 m limit. Within 25 m: 523 against 316.
+- Photos were turned north-up and scaled before matching, as a drone could do with its compass and height.
+- Neighbouring photos overlap, so 955 photos are fewer than 955 independent tests.
+
+## Run
+
+```
+python data.py; python drones.py                 # training photos
+python train.py features 25
+python train.py gentle 25 features 0.5 2e-5
+python train_truth.py truth1 40 gentle 3e-5
+python train_truth.py truth2 40 truth1 3e-5
+python measure.py 512 8                          # time and memory
+python links.py ~/Downloads/05.zip 05            # also 06 and 10, downloaded by hand from Zenodo
+python final_test.py 512 8:truth2                # looks for the zip files in ~/Downloads
+```
+
+`512 8` is the picture side and the stage to stop at. The LightGlue rows need the setup of experiment 06.
+
+## Data and licences
+
+- Training: fMoW (DigitalGlobe, **non-commercial**), OpenAerialMap surveys (CC-BY and similar), USGS aerial photos (public
+  domain). The trained weights are not published here.
+- Test: UAV-VisLoc v3, CC BY 4.0. Its satellite tiles come from Google Earth, so none of its pictures are shown here.

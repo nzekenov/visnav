@@ -104,6 +104,12 @@ the 77 was accepted when shown the wrong place. See [the test](experiments/03_re
 - [Can building outlines alone say where a photo was taken?](experiments/07_building_outlines/README.md) Often: with no
   starting position, 19 of 32 real satellite photos were placed correctly in 604 km² of Astana. It is not part of the
   navigator, and not tested on drone video.
+- [Can RoMa v2 be made small enough to carry on board?](experiments/08_onboard_roma/README.md) It now takes 18 ms instead
+  of 97 ms on the desktop card, and after training for this job it located 613 of 955 unseen real drone photos, against
+  362 for the original. Not yet run on an onboard computer.
+- [PiLoT v2 rebuilt from its paper](experiments/09_pilot/README.md) A small network that follows the position from frame
+  to frame. In simulated flights it worked best with RoMa v2 correcting it once a second. It does not reach the paper's
+  results.
 
 ![Red: buildings found in the photo. Yellow: OpenStreetMap outlines.](experiments/07_building_outlines/figure.jpg)
 

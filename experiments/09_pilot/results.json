@@ -1,0 +1,196 @@
+[
+ {
+  "version": "pilot1",
+  "frames": 4657,
+  "median_m": 4.58,
+  "median_deg": 1.09,
+  "within_1_3_5_10": [
+   0.1,
+   22.5,
+   56.2,
+   83.0
+  ],
+  "worst_m": 38.0,
+  "resets": 143,
+  "ms": 208.9,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.4,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot1 --blind",
+  "frames": 4657,
+  "median_m": 11.89,
+  "median_deg": 1.46,
+  "within_1_3_5_10": [
+   0.0,
+   10.8,
+   22.1,
+   45.7
+  ],
+  "worst_m": 22.4,
+  "resets": 441,
+  "ms": 0.0,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 11.9,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot1 --no-sensors",
+  "frames": 4657,
+  "median_m": 11.05,
+  "median_deg": 4.08,
+  "within_1_3_5_10": [
+   0.1,
+   6.2,
+   24.9,
+   46.5
+  ],
+  "worst_m": 53.9,
+  "resets": 1060,
+  "ms": 206.5,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 8.76,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot1 --one",
+  "frames": 4657,
+  "median_m": 4.72,
+  "median_deg": 1.17,
+  "within_1_3_5_10": [
+   0.2,
+   21.1,
+   54.2,
+   82.5
+  ],
+  "worst_m": 31.7,
+  "resets": 80,
+  "ms": 30.3,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.55,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2",
+  "frames": 4657,
+  "median_m": 4.44,
+  "median_deg": 0.96,
+  "within_1_3_5_10": [
+   0.0,
+   24.0,
+   58.8,
+   85.3
+  ],
+  "worst_m": 41.0,
+  "resets": 91,
+  "ms": 209.0,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.29,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2 --blind --free",
+  "frames": 4657,
+  "median_m": 110.51,
+  "median_deg": 1.46,
+  "within_1_3_5_10": [
+   0.0,
+   0.7,
+   1.6,
+   4.4
+  ],
+  "beyond_20_m": 90.2,
+  "worst_m": 322.6,
+  "resets": 0,
+  "ms": 0.0,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 117.12,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2 --blind --rescue",
+  "frames": 4657,
+  "median_m": 9.02,
+  "median_deg": 1.46,
+  "within_1_3_5_10": [
+   0.2,
+   8.0,
+   19.8,
+   57.7
+  ],
+  "beyond_20_m": 9.7,
+  "worst_m": 144.3,
+  "resets": 702,
+  "ms": 0.0,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 8.39,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2 --one",
+  "frames": 4657,
+  "median_m": 4.71,
+  "median_deg": 1.1,
+  "within_1_3_5_10": [
+   0.1,
+   20.5,
+   54.0,
+   82.9
+  ],
+  "worst_m": 31.1,
+  "resets": 54,
+  "ms": 30.4,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.55,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2 --one --free",
+  "frames": 4657,
+  "median_m": 4.82,
+  "median_deg": 1.2,
+  "within_1_3_5_10": [
+   0.0,
+   19.1,
+   52.3,
+   75.7
+  ],
+  "beyond_20_m": 13.5,
+  "worst_m": 138.3,
+  "resets": 0,
+  "ms": 30.5,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.68,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ },
+ {
+  "version": "pilot2 --one --rescue",
+  "frames": 4657,
+  "median_m": 4.58,
+  "median_deg": 1.07,
+  "within_1_3_5_10": [
+   0.1,
+   21.8,
+   56.8,
+   85.4
+  ],
+  "beyond_20_m": 3.1,
+  "worst_m": 55.1,
+  "resets": 124,
+  "ms": 30.2,
+  "same_frames_as_roma": 3081,
+  "horizontal_median_here": 4.38,
+  "horizontal_median_roma": 3.73,
+  "roma_gave_no_answer": 214
+ }
+]
