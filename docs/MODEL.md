@@ -25,6 +25,8 @@ uses the same network and the same rule for accepting an answer, but searches a 
 ## Limits
 
 - Only for photos looking straight down (within about 10 degrees), with roughly known scale and heading, by day.
+- `visnav.locate` gives the place in the middle of the photo, not the drone's position. On 24 located photos from Ohio, tilted by up to 14
+  degrees, the median distance to the drone's GPS was 15 m, and 9 m after correcting for the tilt.
 - Not tested on snow, night, fog or thermal cameras. Water, forest and bare fields are often refused.
 - Trained for overhead photos only. It is not a better general matcher than RoMa v2.
 - RoMa v2's large encoder improves as much when its matching stage gets the same training. The small one brings speed.

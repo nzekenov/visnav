@@ -26,6 +26,7 @@ located 56 of the 77 photos in this survey, the original 27 (25 in the first tes
 
 `visnav.locate` takes a photo that looks straight down and a north-up map, and says where the photo was taken, or nothing when
 unsure. It needs the photo's rough width on the ground (within 8%) and compass heading (within 8 degrees).
+The answer is where the middle of the photo is, not where the drone was: at 120 m height, 10 degrees of tilt puts them 21 m apart.
 
 ```bash
 git clone https://github.com/nzekenov/visnav && cd visnav && uv sync --extra gpu

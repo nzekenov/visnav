@@ -7,7 +7,8 @@
     print(fix)                                              # None when unsure
 
 The photo must look down (within about 10 degrees), and its width on the ground and compass heading must be roughly
-known: within 8 % and 8 degrees. The network is the compact RoMa v2 of experiment 08.
+known: within 8 % and 8 degrees. The answer is the place in the middle of the photo. A tilted camera looks beside the
+drone, so correct for tilt to get the drone's own position. The network is the compact RoMa v2 of experiment 08.
 
 Usage: python -m visnav.locate PHOTO MAP --width-m 130 --heading 35 [--metres-per-pixel 0.3] [--out picture.jpg]
 """
