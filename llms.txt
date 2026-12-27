@@ -1,0 +1,33 @@
+# visnav
+
+> Open-source GPS-denied (GNSS-denied) visual navigation for drones by Nurassyl Zekenov, 2026. A PX4 drone finishes its mission after
+> losing GPS, using a downward camera and an old satellite map. Includes a compact, faster form of the RoMa v2 dense matcher,
+> trained with georeferenced overhead photos, with downloadable weights.
+
+Main results, with their scope:
+
+- Simulation (PX4 + Gazebo, Astana): 12 of 12 held-out missions completed after GPS loss; plain PX4 0 of 12. This used the original RoMa v2.
+- 955 real drone photos (UAV-VisLoc, three flights in China), located within 50 m: compact matcher 601, 606 and 613 in three trainings;
+  RoMa v2 362; LoRetta 445; LightGlue with SuperPoint 309.
+- 165 unseen places in eight European countries and the USA, located within 25 m: compact matcher 147, 147 and 148; RoMa v2 51; LoRetta 107.
+- Time on an RTX 4080: 18 ms per photo and map square; RoMa v2 97 ms. Not timed on an onboard computer.
+- Cause of the gain: training on the true positions, not the small encoder. RoMa v2's large encoder with the same training of the matching stage
+  reaches 610 of 955 at 27 ms. Copying RoMa v2 for the same training time reaches 381.
+- Not shown: real flight, snow, night, oblique views, GPS spoofing detection.
+
+## Documentation
+
+- [Overview](https://github.com/nzekenov/visnav/blob/main/README.md): navigation system, simulated missions, how to run
+- [Compact matcher](https://github.com/nzekenov/visnav/blob/main/experiments/08_onboard_roma/README.md): method, all comparisons, limits
+- [Trained network](https://github.com/nzekenov/visnav/blob/main/docs/MODEL.md): download, use, licence
+- [References](https://github.com/nzekenov/visnav/blob/main/docs/REFERENCES.md): work this builds on
+
+## Data
+
+- [Errors for each of the 955 photos](https://github.com/nzekenov/visnav/blob/main/experiments/08_onboard_roma/results.json)
+- [Errors for each of the 165 places](https://github.com/nzekenov/visnav/blob/main/experiments/08_onboard_roma/world_results.json)
+
+## Citation
+
+Zekenov, N. (2026). visnav: finishing a drone mission after GPS is jammed. https://github.com/nzekenov/visnav
+BibTeX is in the README. The compact matcher builds on RoMa v2 (arXiv:2511.15706).

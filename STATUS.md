@@ -34,7 +34,7 @@ Every item in PROGRAM.md's definition of done is met.
   defaults then ignore the compass in cruise; two settings in `simulator.py` keep it in use. This
   assumes no magnetic disturbance, which real flights near power lines or steel do not guarantee.
   Results from before 2026-12-25 used the faulty compass and must not be reported.
-- Real footage: UAV-VisLoc is not used (academic research only, Google Earth maps). OpenDroneMap
+- Real footage of experiment 03: UAV-VisLoc is not used (Google Earth maps). Experiment 08 tests on it locally and shows none of its pictures. OpenDroneMap
   flights released as CC0 and public-domain USGS photos are.
 - Navigator frozen after tuning. One later change, not a tuning step: blind below 3 m it assumes no sideways
   motion, because the first live flight tipped over at touchdown. The replay score is the same with it.

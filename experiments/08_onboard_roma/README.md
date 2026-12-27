@@ -1,7 +1,7 @@
 # RoMa v2 made smaller and faster, and better at this one job
 
 2026-12-26. The matcher now takes 18 ms instead of 97 ms on an RTX 4080 and about 1 GB of graphics memory. On 955 real
-drone photos it was never tuned on, it located 613 instead of 362.
+drone photos it was never tuned on, it located 601 to 613 (three trainings) instead of 362.
 
 **Not measured on a Jetson yet.** The aim is an onboard computer, but every time here is from a desktop graphics card.
 
@@ -19,13 +19,17 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 | **The same without the finest stages** | **18** | **613 (64%)** | 407 | 159 | 47 | 844 |
 | Half the matching layers | 21 | 478 (50%) | 312 | 142 | 24 | 824 |
 | Half the layers, no finest stages | 13 | 439 (46%) | 275 | 143 | 21 | 827 |
+| Small encoder that only copied RoMa v2 | 18 | 326 (34%) | 196 | 128 | 2 | 464 |
+| The same, with as much training time as ours | 18 | 381 (40%) | 240 | 139 | 2 | 550 |
+| Big encoder, matching stage trained on the true positions | 27 | 610 (64%) | 401 | 162 | 47 | 821 |
+| LoRetta (2026) | | 445 (47%) | 297 | 135 | 13 | 708 |
 | LightGlue + SuperPoint | | 309 (32%) | 187 | 121 | 1 | 524 |
 | LightGlue + ALIKED | | 298 (31%) | 163 | 133 | 2 | 552 |
 
 - The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
   is 26 points, 95% range 20 to 33.
 - No accepted answer was more than 50 m off, for any version.
-- Every photo was also shown a map of another place, at least 400 m away. Six versions accepted one of 955, the same
+- Every photo was also shown a map of another place, at least 400 m away. Almost every version accepted one of 955, the same
   photo each time (`06_0165.JPG`). By eye, the photo fits that map better than its recorded place, so the record may be
   wrong. It stays in the count.
 - The gain is large where the ground changed since the map was made, and small in Zhuxi, where the map is about as old as the flight.
@@ -36,13 +40,35 @@ Per-photo errors are in [results.json](results.json).
 
 *From an earlier test on 77 photos in Ohio, which was used during development. Drawn by [figure.py](figure.py).*
 
+## Other countries
+
+165 drone surveys that were not used in training, each at least 2 km from any that was, on the country's own open aerial
+photo. Rules in [world.py](world.py), fixed before any matching. "Located" means accepted and within 25 m.
+
+| Version | Europe (94) | USA (71) | France on 2006-2010 maps (19) |
+|---|---|---|---|
+| Original RoMa v2 | 28 | 23 | 1 |
+| LightGlue + SuperPoint | 41 | 33 | 0 |
+| LightGlue + ALIKED | 40 | 24 | 0 |
+| LoRetta (2026) | 61 | 46 | 4 |
+| Small encoder that only copied, equal training time | 34 | 27 | 1 |
+| Big encoder, matching stage trained on the true positions | 88 | 66 | 14 |
+| **Ours at 18 ms, three trainings** | 83, 83, 83 | 64, 64, 65 | 15, 12, 15 |
+
+No version was more than 25 m off or accepted a wrong map. The surveys come from the same public collection as part of the
+training data, so this shows new places, not a new kind of camera. Per-place errors are in
+[world_results.json](world_results.json), and the people who flew the surveys are credited in [world_sources.csv](world_sources.csv).
+Maps: PDOK (CC BY 4.0), PNOA (CC BY 4.0 scne.es), swisstopo, IGN France, CUZK, GURS, Digitaal Vlaanderen, USGS, and the survey
+offices of Bavaria, Lower Saxony, Baden-Wuerttemberg, Hesse, Saxony and Berlin/Brandenburg.
+
 ## What was changed
 
 1. **Slim** ([slim.py](slim.py)): the image encoder's last six layers are never used, so they are removed. The map is
    encoded before take-off. Weights are 16-bit. This alone changes almost nothing in the answers.
 2. **A small encoder for the live picture** ([student.py](student.py)): DINOv2 ViT-S. It first learns to copy the big
    encoder ([train.py](train.py)), then learns from the true position of each training pair ([train_truth.py](train_truth.py)).
-   The second lesson is what made it better than the original. It includes pictures hanging over the map's edge and maps
+   The second lesson is what made it better than the original: it does as much for the big encoder ([train_big.py](train_big.py)),
+   so the small one brings speed, not extra accuracy. It includes pictures hanging over the map's edge and maps
    of lookalike places, where the right answer is "not here".
 3. **Fewer matching layers** made it faster but more often wrong in simulated flights, so this was dropped.
 
@@ -53,7 +79,8 @@ photo or with itself. A little over two hours in total on one RTX 4080.
 
 - **It is specialised.** It was trained for looking down at a map; RoMa v2 and LightGlue were not. This does not show a
   better general matcher.
-- **One training run.** Not yet repeated with other random starts.
+- **Three training runs.** The table shows the first. Two full repeats with other random starts, without the 79
+  share-alike surveys, located 601 and 606 at 18 ms. They accepted 2 and 1 wrong maps of 955.
 - **The acceptance rule was tuned with RoMa v2**, which is unfair to LightGlue. The last column avoids the rule.
 - **The recorded positions are rough**, good to about 10 to 25 m, hence the 50 m limit. Within 25 m: 523 against 316.
 - Photos were turned north-up and scaled before matching, as a drone could do with its compass and height.
@@ -77,5 +104,5 @@ python final_test.py 512 8:truth2                # looks for the zip files in ~/
 ## Data and licences
 
 - Training: fMoW (DigitalGlobe, **non-commercial**), OpenAerialMap surveys ([credited here](photo_sources.csv)), USGS aerial photos (public
-  domain). The trained weights are not published here.
+  domain). The network of the second training is published: [docs/MODEL.md](../../docs/MODEL.md).
 - Test: UAV-VisLoc v3, CC BY 4.0. Its satellite tiles come from Google Earth, so none of its pictures are shown here.

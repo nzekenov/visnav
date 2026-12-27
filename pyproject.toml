@@ -1,6 +1,6 @@
 [project]
 name = "visnav"
-version = "0.1.0"
+version = "0.2.0"
 description = "GPS-denied visual navigation for PX4 drones"
 readme = "README.md"
 license = "MIT"

@@ -77,7 +77,7 @@ class SlimMatcher(matcher.Matcher):
         self.side, self.finest, self.remember = side, finest, remember_map
         self.net = load(finest, student)
         self.see = self.net.f  # encoder for the live view
-        if student:
+        if student and (WEIGHTS.parent / f"{student}.pt").exists():  # else only the matching stage was trained
             from student import load as load_student
 
             self.see = load_student(student).to(torch.bfloat16)

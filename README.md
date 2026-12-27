@@ -8,17 +8,32 @@ downward camera, its motion sensors and an old satellite map.
 *A simulated mission over Astana with the PX4 autopilot, 20 times real speed ([video](docs/demo.mp4)).*
 
 - **12 of 12** simulated test missions completed without GPS. Plain PX4: 0 of 12.
-- **613 of 955** real drone photos located on a satellite map by a matcher made smaller and trained for this job. The
-  original RoMa v2: 362.
-- **18 ms** per photo instead of 97 ms, on an RTX 4080.
+- **601 to 613 of 955** real drone photos located on a satellite map by a matcher made smaller and trained for this job
+  (three trainings). The original RoMa v2: 362.
+- **147 or 148 of 165** unseen places in eight European countries and the USA, against 51 for the original.
+- **18 ms** per photo and map square instead of 97 ms, on an RTX 4080.
+- **[The trained network can be downloaded](#locate-your-own-photo)**, free for non-commercial use.
 
 The flights are simulated and the photos are real; nothing here has flown on a real drone yet.
 
 ![Three real drone photos laid on the map where the network puts them](docs/real_photos.jpg)
 
-*Real photos from a survey in Ohio (CC0) on a USGS aerial photo. The original network refused all three; the new version
-located 56 of the 77 photos in this survey, the original 27 (25 in the first test below, with other starting guesses). The bigger test on 955 photos, and its limits, are in
+*Real photos from a survey in Ohio (CC0) on a USGS aerial photo. The original network refused all three; the first training of the new version
+located 56 of the 77 photos in this survey, the original 27 (25 in the first test below, with other starting guesses). The bigger tests, and their limits, are in
 [experiment 08](experiments/08_onboard_roma/README.md).*
+
+## Locate your own photo
+
+`visnav.locate` takes a photo that looks straight down and a north-up map, and says where the photo was taken, or nothing when
+unsure. It needs the photo's rough width on the ground (within 8%) and compass heading (within 8 degrees).
+
+```bash
+git clone https://github.com/nzekenov/visnav && cd visnav && uv sync --extra gpu
+uv run python -m visnav.locate photo.jpg map.tif --width-m 130 --heading 35 --out check.jpg
+```
+
+The network (50 MB) and RoMa v2 download on first use. A map of about 1 km² takes about a second per photo on an RTX 4080, because
+every square is searched. Tests, limits and licence of the network: [docs/MODEL.md](docs/MODEL.md).
 
 ## Simulated missions
 
@@ -119,8 +134,8 @@ the 77 was accepted when shown the wrong place. See [the test](experiments/03_re
   starting position, 19 of 32 real satellite photos were placed correctly in 604 km² of Astana. It is not part of the
   navigator, and not tested on drone video.
 - [Can RoMa v2 be made small enough to carry on board?](experiments/08_onboard_roma/README.md) It now takes 18 ms instead
-  of 97 ms on the desktop card, and after training for this job it located 613 of 955 unseen real drone photos, against
-  362 for the original. Not yet run on an onboard computer.
+  of 97 ms on the desktop card, and after training for this job it located 601 to 613 of 955 unseen real drone photos, against
+  362 for the original and 445 for LoRetta (2026). Not yet run on an onboard computer.
 - [PiLoT v2 rebuilt from its paper](experiments/09_pilot/README.md) A small network that follows the position from frame
   to frame. In simulated flights it worked best with RoMa v2 correcting it once a second. It does not reach the paper's
   results.
@@ -201,7 +216,7 @@ matcher, please cite RoMa v2 as well.
   [DINOv3](https://arxiv.org/abs/2508.10104). The compact version adds an encoder based on
   [DINOv2](https://arxiv.org/abs/2304.07193) (Apache-2.0).
 - **Tracker of experiment 09:** rebuilt from the [PiLoT v2](https://arxiv.org/abs/2606.31098) paper by Liu et al.; not their code.
-- **Compared with:** [LightGlue](https://arxiv.org/abs/2306.13643), [SuperPoint](https://arxiv.org/abs/1712.07629) and
+- **Compared with:** [LoRetta](https://doi.org/10.1109/TPAMI.2026.3759282), [LightGlue](https://arxiv.org/abs/2306.13643), [SuperPoint](https://arxiv.org/abs/1712.07629) and
   [ALIKED](https://arxiv.org/abs/2304.03608).
 - **Flight:** [PX4](https://px4.io), [Gazebo](https://gazebosim.org), [OpenCV](https://opencv.org).
 
@@ -209,7 +224,7 @@ Meta's DINOv3 licence forbids military use, so RoMa v2 and anything here that us
 
 ## Data and licences
 
-- **Code: [MIT](LICENSE).** Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).
+- **Code: [MIT](LICENSE).** Trained network: **non-commercial, no military use**, see [docs/MODEL.md](docs/MODEL.md). Images and video that show satellite photos: **non-commercial**, see [docs/MEDIA_LICENSE.md](docs/MEDIA_LICENSE.md).
 
 - Photos: [fMoW](https://github.com/fMoW/dataset), DigitalGlobe. **Non-commercial**, attribution, share-alike.
   Images and videos made from them, including the ones above, carry the same terms.
@@ -218,4 +233,6 @@ Meta's DINOv3 licence forbids military use, so RoMa v2 and anything here that us
 - Test photos of experiment 08: [UAV-VisLoc](https://arxiv.org/abs/2405.11936) by Xu et al., CC BY 4.0. Not included here.
 - Training photos of experiment 08: fMoW, USGS and 1,934 surveys from [OpenAerialMap](https://openaerialmap.org), each
   credited in [photo_sources.csv](experiments/08_onboard_roma/photo_sources.csv). Not included here.
+- Maps and drone surveys of the multi-country test: credited in [experiment 08](experiments/08_onboard_roma/README.md#other-countries).
+  Not included here.
 - Papers behind the design: [docs/research.md](docs/research.md). Decisions along the way: [STATUS.md](STATUS.md).

@@ -17,6 +17,8 @@ What this project uses or compares with. Papers that were only read are in [rese
   reduced rebuild from the text.
 - P. K. A. Vasu, J. Gabriel, J. Zhu, O. Tuzel, A. Ranjan. *MobileOne: An Improved One millisecond Mobile Backbone.* CVPR
   2023. [arXiv:2206.04040](https://arxiv.org/abs/2206.04040). Backbone of experiment 09.
+- S. Yu, H. Guo, Z. Shi, Z. Zou. *LoRetta: A Foundation Model and Extensive Dataset for Global-Scale Remote Sensing Dense
+  Image Matching.* IEEE TPAMI 2026. [doi:10.1109/TPAMI.2026.3759282](https://doi.org/10.1109/TPAMI.2026.3759282). Comparison only.
 - P. Lindenberger, P.-E. Sarlin, M. Pollefeys. *LightGlue: Local Feature Matching at Light Speed.* 2023.
   [arXiv:2306.13643](https://arxiv.org/abs/2306.13643). Comparison only.
 - D. DeTone, T. Malisiewicz, A. Rabinovich. *SuperPoint: Self-Supervised Interest Point Detection and Description.* CVPR
@@ -32,8 +34,11 @@ What this project uses or compares with. Papers that were only read are in [rese
 - W. Xu, Y. Yao, J. Cao, Z. Wei, C. Liu, J. Wang, M. Peng. *UAV-VisLoc: A Large-scale Dataset for UAV Visual Localization.*
   2024. [arXiv:2405.11936](https://arxiv.org/abs/2405.11936). CC BY 4.0. Final test of experiment 08.
 - [OpenAerialMap](https://openaerialmap.org) contributors, credited one by one in
-  [photo_sources.csv](../experiments/08_onboard_roma/photo_sources.csv).
+  [photo_sources.csv](../experiments/08_onboard_roma/photo_sources.csv) (training) and
+  [world_sources.csv](../experiments/08_onboard_roma/world_sources.csv) (multi-country test).
 - [OpenDroneMap Aukerman](https://github.com/OpenDroneMap/odm_data_aukerman), CC0.
+- Aerial photos of the multi-country test: PDOK (CC BY 4.0), PNOA (CC BY 4.0 scne.es), © swisstopo, IGN France, ČÚZK, GURS, Digitaal
+  Vlaanderen, and the survey offices of Bavaria, Lower Saxony, Baden-Württemberg, Hesse, Saxony and Berlin/Brandenburg.
 - U.S. Geological Survey, The National Map orthoimagery, public domain.
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Contains modified Copernicus Sentinel data 2017.
 

@@ -7,6 +7,18 @@ authors:
     given-names: Nurassyl
 repository-code: "https://github.com/nzekenov/visnav"
 license: MIT
-version: 0.1.0
-date-released: 2026-12-26
-keywords: [GPS-denied navigation, visual localization, UAV, PX4, image matching]
+version: 0.2.0
+date-released: 2026-12-27
+abstract: >-
+  A PX4 drone finishes its mission after GPS is jammed, using a camera and an old satellite map (12 of 12 simulated held-out
+  missions). Includes a compact form of the RoMa v2 matcher that is trained with georeferenced photos: over three trainings it
+  located 601 to 613 of 955 real drone photos against 362 for the original, in 18 ms instead of 97 ms on an RTX 4080.
+keywords:
+  - GPS-denied navigation
+  - GNSS-denied navigation
+  - UAV visual localization
+  - satellite image matching
+  - dense feature matching
+  - RoMa v2
+  - knowledge distillation
+  - PX4
