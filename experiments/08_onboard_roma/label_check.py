@@ -1,7 +1,7 @@
 """Where were photos 06_0099 to 06_0184 of UAV-VisLoc really taken? Added on 2026-12-27, after the final test.
 
-No version located any of them. Every fifth or so is matched here, both ways up, with squares all along the flight. Most lie where the
-dataset puts the photo six numbers later. Usage: label_check.py PART, with PART from 0 to 3.
+No version located any of them. Each is matched here, both ways up, with squares all along the flight. 06_0099 to
+06_0177 all lie closest to the position recorded for the photo six numbers later. The last six lie where there is no record. Usage: label_check.py PART, with PART from 0 to 3.
 """
 
 import sys
@@ -17,11 +17,7 @@ part = int(sys.argv[1])
 f = Flight("06")
 m = SlimMatcher(None, None, 512, 8, False, "s1truth2")
 num = [int(n[-8:-4]) for n in f.names]
-want = [
-    n
-    for n in (99, 103, 108, 113, 118, 123, 128, 133, 138, 143, 148, 153, 158, 163, 165, 168, 173, 178, 181, 184, 110)
-    if n in num
-][part::4]
+want = [n for n in range(99, 185) if n in num][part::4]
 at = []
 for c in f.center:
     if all(abs(c - q) > 90 for q in at):

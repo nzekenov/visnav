@@ -37,8 +37,9 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 - The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
   is 26 points, 95% range 19 to 34.
 - No accepted answer was more than 50 m off, for any version.
-- **86 photos have wrong labels in the dataset.** No version located any of `06_0099` to `06_0184`. We later searched the map for 20 of
-  them: 17 lie within 25 m of the position recorded for the photo six numbers later ([label_check.py](label_check.py)). They stay in the table, because the rules were
+- **86 photos have wrong labels in the dataset.** No version located any of `06_0099` to `06_0184`. We later searched the map for all of
+  them ([label_check.py](label_check.py)). The first 79 (`06_0099` to `06_0177`) each lie closest to the position recorded for the photo exactly six numbers later, at most 29 m from it. `06_0178` was
+  not found reliably. The last six lie where the dataset has no record, and six camera file numbers (DSC_0093 to DSC_0098) are missing from its table right there. They stay in the table, because the rules were
   fixed before. Without them every count of located photos is the same, but out of 869: ours 69 to 71%, RoMa v2 42%, LoRetta 51%.
 - **The two "wrong maps" were right.** Every photo was also shown a map from at least 400 m away. Almost every version accepted one for
   `06_0165.JPG`, and several also one for `06_0110.JPG`. Both photos are among the 86, and in all 12 versions we
