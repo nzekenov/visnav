@@ -1,6 +1,6 @@
 # RoMa v2 made smaller and faster, and better at this one job
 
-2026-12-26. The matcher now takes 18 ms instead of 97 ms on an RTX 4080 and about 1 GB of graphics memory. On 955 real
+2026-12-26. The matcher now takes 18 ms instead of 87 ms on an RTX 4080 and about 1 GB of graphics memory. On 955 real
 drone photos it was never tuned on, it located 601 to 613 (three trainings) instead of 362.
 
 **Not measured on a Jetson yet.** The aim is an onboard computer, but every time here is from a desktop graphics card.
@@ -13,25 +13,33 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 
 | Version | ms | Located | Yunnan (473) | Zhuxi (338) | Huailai (144) | Best guess within 50 m, no rule |
 |---|---|---|---|---|---|---|
-| Original RoMa v2 | 97 | 362 (38%) | 200 | 151 | 11 | 528 |
-| Slim, original weights | 38 | 366 (38%) | 203 | 151 | 12 | 530 |
+| Original RoMa v2, setting "fast" | 87 | 362 (38%) | 200 | 151 | 11 | 528 |
+| Original RoMa v2, "base" | 124 | 349 (37%) | 188 | 152 | 9 | 531 |
+| Original RoMa v2, "precise", its default | 558 | 332 (35%) | 180 | 145 | 7 | 515 |
+| Slim, original weights | 42 | 366 (38%) | 203 | 151 | 12 | 530 |
 | Slim + small trained encoder | 29 | 603 (63%) | 402 | 155 | 46 | 839 |
 | **The same without the finest stages** | **18** | **613 (64%)** | 407 | 159 | 47 | 844 |
 | Half the matching layers | 21 | 478 (50%) | 312 | 142 | 24 | 824 |
-| Half the layers, no finest stages | 13 | 439 (46%) | 275 | 143 | 21 | 827 |
+| Half the layers, no finest stages | 14 | 439 (46%) | 275 | 143 | 21 | 827 |
 | Small encoder that only copied RoMa v2 | 18 | 326 (34%) | 196 | 128 | 2 | 464 |
 | The same, with as much training time as ours | 18 | 381 (40%) | 240 | 139 | 2 | 550 |
-| Big encoder, matching stage trained on the true positions | 27 | 610 (64%) | 401 | 162 | 47 | 821 |
-| LoRetta (2026) | | 445 (47%) | 297 | 135 | 13 | 708 |
+| Big encoder, matching stage trained on the true positions | 31 | 610 (64%) | 401 | 162 | 47 | 821 |
+| LoRetta (2026) | 96 | 445 (47%) | 297 | 135 | 13 | 708 |
 | LightGlue + SuperPoint | | 309 (32%) | 187 | 121 | 1 | 524 |
 | LightGlue + ALIKED | | 298 (31%) | 163 | 133 | 2 | 552 |
 
+- Times are from two pictures in memory to matched points, one photo against one map square, all versions taking turns
+  ([time_test.py](time_test.py), [time_results.json](time_results.json)). The map is read in advance for our versions. LoRetta can do that only in
+  part: its network then takes 67 ms instead of 82, against 17 for ours. The first version of this page gave 97 ms for RoMa v2.
+- "Original" is RoMa v2 at its setting "fast", which works at the same picture size as ours. The two slower settings were added later
+  ([roma_settings_test.py](roma_settings_test.py)). RoMa v2 picks its points at random, so a repeat can differ by a photo or two.
 - The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
   is 26 points, 95% range 19 to 34.
 - No accepted answer was more than 50 m off, for any version.
 - Every photo was also shown a map of another place, at least 400 m away. Almost every version accepted one of 955, the same
   photo each time (`06_0165.JPG`). By eye, the photo fits that map better than its recorded place, so the record may be
-  wrong. It stays in the count.
+  wrong. It stays in the count. Five versions accepted a second one, `06_0110.JPG`: RoMa v2 at "base" and "precise", our second training, and
+  two networks that only copied.
 - The gain is large where the ground changed since the map was made, and small in Zhuxi, where the map is about as old as the flight.
 
 Per-photo errors are in [results.json](results.json).
@@ -47,7 +55,9 @@ photo. Rules in [world.py](world.py), fixed before any matching. "Located" means
 
 | Version | Europe (94) | USA (71) | France on 2006-2010 maps (19) |
 |---|---|---|---|
-| Original RoMa v2 | 28 | 23 | 1 |
+| Original RoMa v2, setting "fast" | 28 | 23 | 1 |
+| Original RoMa v2, "base" | 31 | 26 | 1 |
+| Original RoMa v2, "precise" | 29 | 27 | 1 |
 | LightGlue + SuperPoint | 41 | 33 | 0 |
 | LightGlue + ALIKED | 40 | 24 | 0 |
 | LoRetta (2026) | 61 | 46 | 4 |

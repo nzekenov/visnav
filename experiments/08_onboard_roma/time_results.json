@@ -1,0 +1,118 @@
+{
+ "RoMa v2": {
+  "whole_ms": [
+   86.9,
+   79.1,
+   93.3
+  ],
+  "network_ms": [
+   66.0,
+   65.7,
+   66.7
+  ]
+ },
+ "RoMa v2 base": {
+  "whole_ms": [
+   123.5,
+   117.5,
+   126.3
+  ],
+  "network_ms": [
+   104.2,
+   103.6,
+   104.9
+  ]
+ },
+ "RoMa v2 precise": {
+  "whole_ms": [
+   558.4,
+   551.8,
+   563.2
+  ],
+  "network_ms": [
+   537.7,
+   534.1,
+   539.7
+  ]
+ },
+ "large encoder, map in advance, to stride 4": {
+  "whole_ms": [
+   42.4,
+   41.9,
+   43.0
+  ],
+  "network_ms": [
+   41.0,
+   40.7,
+   41.3
+  ]
+ },
+ "large encoder, map in advance": {
+  "whole_ms": [
+   31.2,
+   30.9,
+   31.7
+  ],
+  "network_ms": [
+   29.7,
+   29.3,
+   30.0
+  ]
+ },
+ "ours, to stride 4": {
+  "whole_ms": [
+   29.4,
+   29.0,
+   29.9
+  ],
+  "network_ms": [
+   28.1,
+   27.9,
+   28.5
+  ]
+ },
+ "ours": {
+  "whole_ms": [
+   18.3,
+   18.1,
+   18.6
+  ],
+  "network_ms": [
+   16.6,
+   16.4,
+   16.8
+  ]
+ },
+ "ours, half the matching layers": {
+  "whole_ms": [
+   13.7,
+   13.4,
+   14.0
+  ],
+  "network_ms": [
+   12.1,
+   11.8,
+   12.4
+  ]
+ },
+ "LoRetta": {
+  "whole_ms": [
+   95.9,
+   95.2,
+   96.9
+  ],
+  "network_ms": [
+   82.0,
+   81.5,
+   82.6
+  ]
+ },
+ "LoRetta, map in advance": {
+  "network_ms": [
+   66.7,
+   66.3,
+   67.3
+  ]
+ },
+ "about": "median, 10th and 90th percentile of 40 runs; NVIDIA GeForce RTX 4080, PyTorch 2.11.0+cu130"
+}

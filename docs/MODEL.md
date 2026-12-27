@@ -16,9 +16,10 @@ photos. It is not the best-scoring one.
 | 955 real drone photos over China, located within 50 m | 601 (63%) | 601 to 613 | 362 (38%) | 445 (47%) |
 | 165 unseen places in Europe and the USA, within 25 m | 147 (89%) | 147 to 148 | 51 (31%) | 107 (65%) |
 | Wrong maps accepted, of 955 | 2 | 1 to 2 | 1 | 1 |
-| Time per photo and map square, RTX 4080 | 18 ms | 18 ms | 97 ms | not measured |
+| Time per photo and map square, RTX 4080 | 18 ms | 18 ms | 87 ms | 96 ms |
 
-No accepted answer was further off than the limit in the table. Rules, every per-photo error and more comparisons are in
+RoMa v2 was run at its setting "fast" (512 pixels). Its slower settings "base" and "precise" located 349 and 332 of the 955 photos
+and 57 and 56 of the 165 places. No accepted answer was further off than the limit in the table. Rules, every per-photo error and more comparisons are in
 [experiment 08](../experiments/08_onboard_roma/README.md). These numbers were measured with the scripts there. `visnav.locate`
 uses the same network and the same rule for accepting an answer, but searches a whole map.
 

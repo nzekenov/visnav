@@ -13,7 +13,7 @@ downward camera, its motion sensors and an old satellite map.
 - **601 to 613 of 955** real drone photos located on a satellite map by a matcher made smaller and trained for this job
   (three trainings). The original RoMa v2: 362.
 - **147 or 148 of 165** unseen places in eight European countries and the USA, against 51 for the original.
-- **18 ms** per photo and map square instead of 97 ms, on an RTX 4080.
+- **18 ms** per photo and map square instead of 87 ms, on an RTX 4080.
 - **[The trained network can be downloaded](#locate-your-own-photo)**, free for non-commercial use.
 
 The flights are simulated and the photos are real; nothing here has flown on a real drone yet.
@@ -137,7 +137,7 @@ the 77 was accepted when shown the wrong place. See [the test](experiments/03_re
   starting position, 19 of 32 real satellite photos were placed correctly in 604 km² of Astana. It is not part of the
   navigator, and not tested on drone video.
 - [Can RoMa v2 be made small enough to carry on board?](experiments/08_onboard_roma/README.md) It now takes 18 ms instead
-  of 97 ms on the desktop card, and after training for this job it located 601 to 613 of 955 unseen real drone photos, against
+  of 87 ms on the desktop card, and after training for this job it located 601 to 613 of 955 unseen real drone photos, against
   362 for the original and 445 for LoRetta (2026). Not yet run on an onboard computer.
 - [PiLoT v2 rebuilt from its paper](experiments/09_pilot/README.md) A small network that follows the position from frame
   to frame. In simulated flights it worked best with RoMa v2 correcting it once a second. It does not reach the paper's
