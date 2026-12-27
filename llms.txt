@@ -12,9 +12,9 @@ Main results, with their scope:
 - 86 of the 955 photos have wrong positions in the dataset; without them the counts are the same out of 869.
 - 165 unseen places in eight European countries and the USA, located within 25 m: compact matcher 147, 147 and 148; RoMa v2 51; LoRetta 107.
 - Time on an RTX 4080: 18 ms per photo and map square; RoMa v2 87 ms; LoRetta 96 ms. Not timed on an onboard computer.
-- Cause of the gain: the second training stage (true positions, harder pairs), not the small encoder. RoMa v2's large encoder with the same training of the matching stage
-  reaches 610 of 955 at 31 ms. Copying RoMa v2 for the same training time, on a different
-  mix of training pairs, reaches 381.
+- Cause of the gain: training on the true positions, not the small encoder. RoMa v2's large encoder with the same training of the matching stage
+  reaches 610 of 955 at 31 ms. The same training with RoMa v2's own answers as the lesson
+  (same photos, start and time) reaches 417, against 601; one training run.
 - Not shown: real flight, snow, night, oblique views, GPS spoofing detection.
 
 ## Documentation

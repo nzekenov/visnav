@@ -23,6 +23,7 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 | Half the layers, no finest stages | 14 | 439 (46%) | 275 | 143 | 21 | 827 |
 | Small encoder that only copied RoMa v2 | 18 | 326 (34%) | 196 | 128 | 2 | 464 |
 | The same, with as much training time as ours | 18 | 381 (40%) | 240 | 139 | 2 | 550 |
+| **Fair copy: trained exactly like ours, but on RoMa v2's answers** | 18 | 417 (44%) | 249 | 154 | 14 | 620 |
 | Big encoder, matching stage trained on the true positions | 31 | 610 (64%) | 401 | 162 | 47 | 821 |
 | LoRetta (2026) | 96 | 445 (47%) | 297 | 135 | 13 | 708 |
 | LightGlue + SuperPoint | | 309 (32%) | 187 | 121 | 1 | 524 |
@@ -67,6 +68,7 @@ photo. Rules in [world.py](world.py), fixed before any matching. "Located" means
 | LightGlue + ALIKED | 40 | 24 | 0 |
 | LoRetta (2026) | 61 | 46 | 4 |
 | Small encoder that only copied, equal training time | 34 | 27 | 1 |
+| Fair copy: trained like ours, but on RoMa v2's answers | 36 | 28 | 2 |
 | Big encoder, matching stage trained on the true positions | 88 | 66 | 14 |
 | **Ours at 18 ms, three trainings** | 83, 83, 83 | 64, 64, 65 | 15, 12, 15 |
 
@@ -82,7 +84,7 @@ offices of Bavaria, Lower Saxony, Baden-Wuerttemberg, Hesse, Saxony and Berlin/B
    encoded before take-off. Weights are 16-bit. This alone changes almost nothing in the answers.
 2. **A small encoder for the live picture** ([student.py](student.py)): DINOv2 ViT-S. It first learns to copy the big
    encoder ([train.py](train.py)), then learns from the true position of each training pair ([train_truth.py](train_truth.py)).
-   The second lesson is what made it better than the original: it does as much for the big encoder ([train_big.py](train_big.py)),
+   The second lesson is what made it better than the original: the same training on RoMa v2's own answers gives 417 photos instead of 601. It does as much for the big encoder ([train_big.py](train_big.py)),
    so the small one brings speed, not extra accuracy. It includes pictures hanging over the map's edge and maps
    of lookalike places, where the right answer is "not here".
 3. **Fewer matching layers** made it faster but more often wrong in simulated flights, so this was dropped.
@@ -92,8 +94,14 @@ photo or with itself. A little over two hours in total on one RTX 4080.
 
 ## Read this before quoting the numbers
 
-- **The copying networks also saw other training pairs.** They had fewer real drone-to-aerial pairs (13% against 45%), no black edges, no views over the map's edge
-  and no lookalike maps. So the comparison with them does not show that the true positions alone make the difference.
+- **What the true positions are worth.** The fair copy had the same start, kind of training pairs, black edges, views over the map's edge, lookalike maps and
+  training time as our second training. Only the lesson differed: RoMa v2's own matches and confidence instead of the true positions and whether the
+  answer is right. It located 417 photos, ours 601: 19 points more, 95% range 14 to 25. Elsewhere it located 64 of 165 places, ours 147. The rule for
+  this comparison was [committed before the training](https://github.com/nzekenov/visnav/commit/bda3359e47d17a654358b0e513eaabf24e0c8eba). It was trained once and got through 7% fewer steps in the same time.
+  It does not separate the lesson on position from the lesson on confidence.
+- **The two other copying networks saw easier training pairs**: fewer real drone-to-aerial pairs (13% against 45%), no black edges, no views over the map's edge
+  and no lookalike maps. With our harder pairs, loss and schedule, copying
+  improves by only 4 points, from 381 to 417 photos.
 - **It is specialised.** It was trained for looking down at a map; RoMa v2 and LightGlue were not. This does not show a
   better general matcher.
 - **Three training runs.** The table shows the first. Two full repeats with other random starts, without the 79
@@ -112,6 +120,7 @@ python train.py features 25
 python train.py gentle 25 features 0.5 2e-5
 python train_truth.py truth1 40 gentle 3e-5
 python train_truth.py truth2 40 truth1 3e-5
+TARGET=copy python train_truth.py fair1 40 gentle 3e-5   # the fair copy; then fair2 from fair1. Ours was run with SEED=1
 python measure.py 512 8                          # time and memory
 python links.py ~/Downloads/05.zip 05            # also 06 and 10, downloaded by hand from Zenodo
 python final_test.py 512 8:truth2                # looks for the zip files in ~/Downloads
