@@ -27,7 +27,7 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 | LightGlue + ALIKED | | 298 (31%) | 163 | 133 | 2 | 552 |
 
 - The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
-  is 26 points, 95% range 20 to 33.
+  is 26 points, 95% range 19 to 34.
 - No accepted answer was more than 50 m off, for any version.
 - Every photo was also shown a map of another place, at least 400 m away. Almost every version accepted one of 955, the same
   photo each time (`06_0165.JPG`). By eye, the photo fits that map better than its recorded place, so the record may be
