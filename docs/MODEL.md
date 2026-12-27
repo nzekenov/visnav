@@ -48,4 +48,4 @@ CC BY-NC ([credited one by one](../experiments/08_onboard_roma/photo_sources.csv
 
 ## Citing
 
-Please cite this project ([CITATION.cff](../CITATION.cff)) and RoMa v2 ([arXiv:2511.15706](https://arxiv.org/abs/2511.15706)).
+Please cite this project ([doi:10.5281/zenodo.25677390](https://doi.org/10.5281/zenodo.25677390)) and RoMa v2 ([arXiv:2511.15706](https://arxiv.org/abs/2511.15706)).

@@ -29,5 +29,5 @@ Main results, with their scope:
 
 ## Citation
 
-Zekenov, N. (2026). visnav: finishing a drone mission after GPS is jammed. https://github.com/nzekenov/visnav
+Zekenov, N. (2026). visnav: finishing a drone mission after GPS is jammed. https://doi.org/10.5281/zenodo.25677390
 BibTeX is in the README. The compact matcher builds on RoMa v2 (arXiv:2511.15706).

@@ -5,6 +5,7 @@ title: "visnav: finishing a drone mission after GPS is jammed"
 authors:
   - family-names: Zekenov
     given-names: Nurassyl
+doi: 10.5281/zenodo.25677390
 repository-code: "https://github.com/nzekenov/visnav"
 license: MIT
 version: 0.2.0

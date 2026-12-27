@@ -1,5 +1,7 @@
 # visnav: finishing a drone mission after GPS is jammed
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677390-blue)](https://doi.org/10.5281/zenodo.25677390)
+
 A drone loses GPS for good in the middle of a mission. It finishes the route and lands at home using only a
 downward camera, its motion sensors and an old satellite map.
 
@@ -204,6 +206,7 @@ repository" button gives the reference in APA and BibTeX:
   author = {Zekenov, Nurassyl},
   title  = {visnav: finishing a drone mission after GPS is jammed},
   year   = {2026},
+  doi    = {10.5281/zenodo.25677390},
   url    = {https://github.com/nzekenov/visnav}
 }
 ```
