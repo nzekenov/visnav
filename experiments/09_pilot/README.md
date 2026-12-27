@@ -28,7 +28,7 @@ also use its speed estimate.
 | no camera | 11.9 m | 22% | 441 | – |
 | `pilot1` (90 min), one start | 4.7 m, 1.2° | 54% | 80 | 30 |
 | `pilot1`, 1,211 starts | 4.6 m, 1.1° | 56% | 143 | 209 |
-| `pilot1`, 1,211 starts, no motion sensors or height | 11.1 m, 4.1° | 25% | 1,060 | 207 |
+| `pilot1`, 1,211 starts, no motion sensor or height terms in the solver (each frame still starts from them) | 11.1 m, 4.1° | 25% | 1,060 | 207 |
 | `pilot2` (3 h, varied pictures), one start | 4.7 m, 1.1° | 54% | 54 | 30 |
 | `pilot2`, 1,211 starts | 4.4 m, 1.0° | 59% | 91 | 209 |
 
@@ -38,7 +38,7 @@ Times are on an RTX 4080. All runs: [results.json](results.json).
 
 - Many starting poses, the paper's main addition, bring little here: slightly more accurate, seven times slower, and
   lost more often than a single start.
-- Motion sensors and height are essential.
+- The solver needs the motion sensor and height terms.
 - About 3 m of the error is a shift to the north-west that RoMa v2 shows too, at almost every place. The likely cause
   is a small misalignment between the two satellite photos. It is not corrected in any number above.
 - The worst place is a building site whose towers grew between the photos, lean differently and cast long shadows.

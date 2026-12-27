@@ -26,7 +26,7 @@ def main() -> None:
     m._run = lambda view, crop: seen.update(view=view) or run(view, crop)
     rows, G = [], matcher.GSD
     for i, p in enumerate(shots):
-        guess = p["xy"] + rng.uniform(-SEARCH_M, SEARCH_M, 2)  # the same draws as in check.py
+        guess = p["xy"] + rng.uniform(-SEARCH_M, SEARCH_M, 2)  # the same rule as in check.py, other draws
         if i not in chosen:
             continue
         m.map = Map(ref, guess)

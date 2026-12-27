@@ -36,10 +36,15 @@ The rules are in [final_test.py](final_test.py) and were fixed before any networ
 - The 18 ms version located 258 photos that the original missed; the original located 7 that it missed. The difference
   is 26 points, 95% range 19 to 34.
 - No accepted answer was more than 50 m off, for any version.
-- Every photo was also shown a map of another place, at least 400 m away. Almost every version accepted one of 955, the same
-  photo each time (`06_0165.JPG`). By eye, the photo fits that map better than its recorded place, so the record may be
-  wrong. It stays in the count. Five versions accepted a second one, `06_0110.JPG`: RoMa v2 at "base" and "precise", our second training, and
-  two networks that only copied.
+- **86 photos have wrong labels in the dataset.** No version located any of `06_0099` to `06_0184`. We later searched the map for 20 of
+  them: 17 lie within 25 m of the position recorded for the photo six numbers later ([label_check.py](label_check.py)). They stay in the table, because the rules were
+  fixed before. Without them every count of located photos is the same, but out of 869: ours 69 to 71%, RoMa v2 42%, LoRetta 51%.
+- **The two "wrong maps" were right.** Every photo was also shown a map from at least 400 m away. Almost every version accepted one for
+  `06_0165.JPG`, and several also one for `06_0110.JPG`. Both photos are among the 86, and in all 12 versions we
+  checked the accepted answers are within 15 m of the place six records later. No version accepted a map
+  of the wrong place for any other photo.
+- **Many good matches are refused.** The dataset's photos come already turned roughly north, but often 5 to 12 degrees off, and we did not correct that. The rule
+  refuses more than 8 degrees or 8% of scale. This refused 141 strong matches within 50 m of the truth for RoMa v2 and 196 to 203 for ours, so all counts are lower than they could be.
 - The gain is large where the ground changed since the map was made, and small in Zhuxi, where the map is about as old as the flight.
 
 Per-photo errors are in [results.json](results.json).
@@ -87,13 +92,16 @@ photo or with itself. A little over two hours in total on one RTX 4080.
 
 ## Read this before quoting the numbers
 
+- **The copying networks also saw other training pairs.** They had fewer real drone-to-aerial pairs (13% against 45%), no black edges, no views over the map's edge
+  and no lookalike maps. So the comparison with them does not show that the true positions alone make the difference.
 - **It is specialised.** It was trained for looking down at a map; RoMa v2 and LightGlue were not. This does not show a
   better general matcher.
 - **Three training runs.** The table shows the first. Two full repeats with other random starts, without the 79
-  share-alike surveys, located 601 and 606 at 18 ms. They accepted 2 and 1 wrong maps of 955.
+  share-alike surveys, located 601 and 606 at 18 ms.
 - **The acceptance rule was tuned with RoMa v2**, which is unfair to LightGlue. The last column avoids the rule.
 - **The recorded positions are rough**, good to about 10 to 25 m, hence the 50 m limit. Within 25 m: 523 against 316.
-- Photos were turned north-up and scaled before matching, as a drone could do with its compass and height.
+- Photos were scaled before matching, using the overlap of neighbouring photos and GPS, as a drone could do with its height. The dataset had already
+  turned them roughly north.
 - Neighbouring photos overlap, so 955 photos are fewer than 955 independent tests.
 
 ## Run

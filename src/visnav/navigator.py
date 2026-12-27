@@ -137,7 +137,8 @@ class Navigator:
         r2 = ((self.p - fix) ** 2).sum(1) / FIX_STD_M**2
         support = np.exp(-0.5 * r2)
         if self.w @ support < 0.05:
-            # Wrong once is an outlier; if the next fixes agree with it, these particles take over.
+            # Meant to need a second fix that agrees. In fact these particles hold most of the weight at once, so a single
+            # wrong fix moves the position until the next one: the known flaw in the README. Unchanged since the held-out flights.
             i = self.rng.choice(PARTICLES, int(RECOVER_SHARE * PARTICLES), replace=False)
             self.p[i] = fix + self.rng.normal(0, FIX_STD_M / 2, (len(i), 2))
             self.yaw[i] = turn + self.rng.normal(0, np.radians(FIX_YAW_STD_DEG), len(i))

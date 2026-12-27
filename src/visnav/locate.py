@@ -21,7 +21,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from visnav.navigator import Navigator
+from visnav.navigator import FIX_TOLERANCE_M, Navigator
 
 NAME = "visnav_compact_encoder.pt"
 URL = f"https://github.com/nzekenov/visnav/releases/download/compact-v1/{NAME}"
@@ -123,8 +123,11 @@ class Locator:
                 if fix is None:
                     continue
                 (e, n), turn = fix
-                back = np.array([[np.cos(turn), -np.sin(turn)], [np.sin(turn), np.cos(turn)]])
-                agree = int((np.linalg.norm(pa @ back.T + [e, n] - pb, axis=1) < 5)[conf > 0.3].sum())
+                cv2.setRNGSeed(0)  # the same fit again, to count the points that agree
+                good = conf > 0.3
+                _, inliers = cv2.estimateAffinePartial2D(pa[good].astype(np.float32), pb[good].astype(np.float32),
+                                                         ransacReprojThreshold=FIX_TOLERANCE_M, maxIters=2000)  # fmt: skip
+                agree = int(inliers.sum())
                 if found is None or agree > found.matches:
                     x, y = np.array([e, -n]) / area.metres + np.array(area.image.shape[1::-1]) / 2
                     found = Fix(float(x), float(y), float(e), float(n), agree, -float(np.degrees(turn)))
