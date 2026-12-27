@@ -11,7 +11,13 @@ georeferenced and the big network's answer is used. The version that does best o
 With PAIRS the matching stage is shortened too: of its six pairs of layers (one across the two pictures, one within
 each) the best PAIRS are kept and trained along with the encoder.
 
-Usage: train_truth.py NAME MINUTES START LR [PAIRS]
+With TARGET=copy in the environment everything stays the same, the pictures, black edges, lookalike maps, loss and time,
+but the lesson is the big network's own answer. This is the control for what the true positions are worth. Fixed before
+it was trained: it is compared with s1truth2, which has the same start, seed and schedule, on the final test (955 photos,
+located within 50 m, 95% range of the paired difference) and on the 165 surveys. If that range includes zero, the true
+positions are not what makes the difference and no text may say so. The result is reported either way.
+
+Usage: [TARGET=copy] train_truth.py NAME MINUTES START LR [PAIRS]
 """
 
 import copy
@@ -32,6 +38,7 @@ from visnav.area import ROOT
 
 SIDE, BATCH, WRONG = 512, 12, 4
 PHOTOS = ROOT / "data/fmow_train"
+COPY = os.environ.get("TARGET") == "copy"
 
 
 class Pairs(torch.utils.data.IterableDataset):
@@ -130,10 +137,17 @@ def loss_of(net, student, short, a, b, seen, t):
             sure = known[k] & (conf[k] > 0.5)
             if sure.float().mean() > 0.05 and off[k][sure].median() > 0.08:  # 4 % of the map's side
                 truth[k], known[k] = warp[k], known[k] & (conf[k] > 0.5)
+        if COPY:
+            truth = warp
     sa = student(a)
     feat = sum(F.mse_loss(s.float(), t.float()) / t.float().var() for s, t in zip(sa, ta, strict=True)) / 2
     out = short(list(sa), list(tb), img_A=a, img_B=b, bidirectional=False)
     d = (out["warp_AB"].float() - truth).norm(dim=-1, keepdim=True)
+    if COPY:  # as in train.py: every point counts as much as the big network trusts it, and its confidence is the target
+        sure = F.binary_cross_entropy_with_logits(out["confidence_AB"].float(), conf)
+        good = conf > 0.5
+        close = (d[good] < 0.04).float().mean() if good.any() else d.sum() * 0
+        return feat, (conf * d / (d + 0.1)).sum() / conf.sum().clamp(min=1), sure, close
     # Large errors count no more than medium ones: some ground has really changed and cannot be matched.
     move = (d / (d + 0.1))[known].mean() if known.any() else d.sum() * 0
     right = (known & (d.detach() < 0.04)).float()
